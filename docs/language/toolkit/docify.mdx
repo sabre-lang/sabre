@@ -1,0 +1,27 @@
+---
+icon:
+title: Docify
+description: Generate documentation from your projects
+---
+
+## Basic usage
+
+```shell title="Terminal"
+sabre docify [options...] [script]
+```
+
+The builtin docify command handles auto-generation of documentation based on a given entry-point script in Sabre.
+
+## Common options
+
+### `--quiet`
+
+When the `--quiet` flag is given, all verbose log information will be disabled.
+
+### `--stdout`
+
+The `--stdout` option diverts outputs to the console instead of a desired output file.
+
+### `--outfile`
+
+This specifies the output file path for docification results to be output to. The default value is `_docify.jsonc` relative to the input script or `_crate.jsonc` manifest file.

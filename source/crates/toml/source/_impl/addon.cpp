@@ -19,5 +19,5 @@ SABRE_MM_DYLIB_METHOD(TOML, encode, isolate, args) {
 SABRE_MM_DYLIB_METHOD(TOML, decode, isolate, args) {
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
-  return Sabre::Codec::TOML::encode(isolate, args.at<String::Any>(0));
+  return Sabre::Codec::TOML::decode(isolate, args.at<String::Any>(0));
 }

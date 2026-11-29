@@ -75,6 +75,7 @@ description: A brief outline of the current bug-fixes, goals and other milestone
 |   💀   | `lint`    | Runs extra analysis of scripts/projects.  | Recommended rules, plugins?   |
 |   ⚪   | `bundle`  | Packages scripts/projects in executables. | Requires codesigning (Win32)  |
 |   ✅   | `format`  | Formats scripts with a builtin styler.    | More configurable options     |
+|   💀   | `docify`  | Generates documentation from scripts.     | Better generation coverage    |
 |   ✅   | `serve`   | Starts a language-server instance.        | Code completion is missing    |
 |   ✅   | `upgrade` | Upgrades to the latest version of Sabre.  | Needs a release to fully test |
 

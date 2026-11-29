@@ -19,5 +19,5 @@ SABRE_MM_DYLIB_METHOD(JSON, encode, isolate, args) {
 SABRE_MM_DYLIB_METHOD(JSON, decode, isolate, args) {
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
-  return Sabre::Codec::JSON::encode(isolate, args.at<String::Any>(0));
+  return Sabre::Codec::JSON::decode(isolate, args.at<String::Any>(0));
 }

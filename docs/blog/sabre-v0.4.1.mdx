@@ -1,14 +1,14 @@
 ---
 draft: true
-date: 1970-01-01
+date: 2026-11-30
 author: Reuben Roessler
-title: Sabre vX.X.X
-description: Release announcement post for Sabre vX.X.X
+title: Sabre v0.4.1
+description: Release announcement post for Sabre v0.4.1
 ---
 
 ## Docs Generation
 
-Todo...
+Alongside work on the standard library for Sabre, a [`docify`](/language/toolkit/docify) command has been introduced to auto-generate documentation. This command generates a simple JSON file with documentation generated from the `//!` comments of a given script or `_crate.jsonc` manifest file. Currently it can be seen in action for generating Sabre's own [standard crates](/crates) documentation.
 
 ## Performance Tuning
 
@@ -18,6 +18,18 @@ Since I've only had limited time to work on Sabre recently, I decided to take a 
 - [2a9db23](https://github.com/sabre-lang/sabre/commit/2a9db2396cdac34ef72124489f29fe33a4aa9c5c): Peep-hole optimization of internal register moves. This allowed reducing bytecode move operations when a register could be easily used instead of moved into a temporary register for following instruction.
 - [f9caf3d](https://github.com/sabre-lang/sabre/commit/f9caf3d6bc870906dad4e3739a2825386f449348): Added simple inline caching for builtin native functions. By tracing usage of builtin native functions, Sabre now modifies those bytecode calls to retrieve a value from cache instead of slow property lookups.
 - [c4a4626](https://github.com/sabre-lang/sabre/commit/c4a462683f84965ac48189fff074ae09092aba69): The internal hashing method used for internal hash-maps was not specialized for `Symbol` and other values. By adding this specialization it removed a computation for comparing equality of similar simple values.
+
+## Configuration Codecs
+
+This version of Sabre also features the newly implemented JSON, YAML and TOML `encode` and `decode` methods. For now these take a singular input and either parse or stringify their respective values.
+
+```sabre
+import "sabre:json" as JSON;
+
+let input = [42, "abc", False];
+let encoded = JSON.encode(input);
+let decoded = JSON.decode(encoded);
+```
 
 ## GitHub Actions
 
@@ -36,7 +48,7 @@ At this stage, the action simply installs the latest or given version of Sabre u
 
 ## Upcoming Work
 
-Todo...
+Next week [Advent of Code](https://adventofcode.com/) drops in which I am hoping to use this latest release of Sabre to showcase and improve the language.
 
 ---
 
@@ -44,7 +56,7 @@ Todo...
 
 <h4>Toolkit / sabre docify</h4>
 
-- Added: Todo...
+- Added: A simple documentation generation command that can convert `//!` comments into usable JSON documentation outputs.
 
 <h4>Toolkit / sabre run</h4>
 
@@ -54,3 +66,22 @@ Todo...
 - Fixed: Prioritized feedback checks for validness first over invalidness. This allows skipping unnecessary exception generation.
 - Fixed: Object headers were not being cached properly when executing garbage collection causing crashes. Now reachability is toggled correctly.
 - Fixed: Minor bug with internal flags not toggling properly. This cause `String` symbols to not be saved but now they are hashed and saved.
+
+<h4>Crate / sabre:env</h4>
+
+- Added: Implemented the `argv` function for getting a `List` of process arguments.
+
+<h4>Crate / sabre:json</h4>
+
+- Added: Implemented the `decode` function for JSON parsing.
+- Added: Implemented the `encode` function for JSON stringification.
+
+<h4>Crate / sabre:toml</h4>
+
+- Added: Implemented the `decode` function for TOML parsing.
+- Added: Implemented the `encode` function for TOML stringification.
+
+<h4>Crate / sabre:yaml</h4>
+
+- Added: Implemented the `decode` function for YAML parsing.
+- Added: Implemented the `encode` function for YAML stringification.

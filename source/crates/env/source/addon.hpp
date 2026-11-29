@@ -9,7 +9,8 @@
 #define CRATE_XX_ENV_METHODS(X) \
   X(get)                        \
   X(set)                        \
-  X(drop)
+  X(drop)                       \
+  X(argv)
 
 //  NAMESPACES  //
 

@@ -62,3 +62,15 @@ SABRE_MM_DYLIB_METHOD(Environ, drop, isolate, args) {
   // and assign as necessary
   return Value::Boolean(dotenv->del(key.view()));
 }
+
+SABRE_MM_DYLIB_METHOD(Environ, argv, isolate, ) {
+  // prepare the arguments to be converted
+  auto argv = isolate->options()->script.argv;
+  auto elements = std::vector<Value::Any>(argv.size());
+
+  // actually assign each of the arguments now
+  for (const auto &[ii, argn] : $::Ranges::Each(argv)) elements[ii] = String::Any(isolate, argn);
+
+  // finally return the resulting arguments
+  return isolate->create<Iterable::List>(elements);
+}

@@ -19,5 +19,5 @@ SABRE_MM_DYLIB_METHOD(YAML, encode, isolate, args) {
 SABRE_MM_DYLIB_METHOD(YAML, decode, isolate, args) {
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
-  return Sabre::Codec::YAML::encode(isolate, args.at<String::Any>(0));
+  return Sabre::Codec::YAML::decode(isolate, args.at<String::Any>(0));
 }

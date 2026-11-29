@@ -29,3 +29,6 @@ export let set = m_cast[fn (key: String, value: String) -> Void](env.set);
 //! @brief Removes a value from the process environment.
 //! @param key                  Key to remove.
 export let drop = m_cast[fn (key: String) -> Boolean](env.drop);
+
+//! @brief Gets a view of the current process arguments.
+export let argv = m_cast[fn -> List[String]](env.argv);

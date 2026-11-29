@@ -186,6 +186,14 @@ public:
     return m_at<T>(Text(key), alt);
   }
 
+  /**
+   * @brief Allows visiting various values.
+   * @param overloads               Overloads to match.
+   */
+  template <class... Fs> inline constexpr auto when($::Lambda::Visitor<Fs...> &&overloads) const noexcept {
+    return std::visit(overloads, m_storage);
+  }
+
 private:
   //  PRIVATE METHODS  //
 
