@@ -1,4 +1,4 @@
-# Sabre Programming Language
+<h1 align="center">Sabre Programming Language</h1>
 
 <p align="center">
     <a href="#why-sabre">Why Sabre?</a> |
