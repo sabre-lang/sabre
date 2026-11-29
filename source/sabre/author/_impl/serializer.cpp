@@ -51,5 +51,5 @@ void Sabre::Author::Serializer::write() {
 $::String::Buffer Sabre::Author::Serializer::m_outfile() const noexcept {
   // if the base input is empty, then resolve use the current working directory
   auto hint = $::URI::File($::Path::current() / "_docify");
-  return Outfile(m_proxy->options()->output, hint, m_proxy->extension());
+  return Outfile(m_proxy->options()->output, hint, m_proxy->extension()).string();
 }
