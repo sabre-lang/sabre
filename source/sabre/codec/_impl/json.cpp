@@ -8,7 +8,7 @@
 //  PUBLIC METHODS  //
 
 Sabre::Value::Any Sabre::Codec::JSON::encode(Runtime::Isolate *isolate, const Value::Any &input) {
-  return Codec::Encode<glz::opts{.format = glz::JSON}>(isolate, input);
+  return Codec::Encode<glz::opts{}>(isolate, input);
 }
 
 Sabre::Value::Any Sabre::Codec::JSON::decode(Runtime::Isolate *isolate, const String::Any &input) {
@@ -16,5 +16,5 @@ Sabre::Value::Any Sabre::Codec::JSON::decode(Runtime::Isolate *isolate, const St
 }
 
 Sabre::Value::Any Sabre::Codec::JSON::decode(Runtime::Isolate *isolate, const $::String::View &input) {
-  return Codec::Decode<glz::opts{.format = glz::JSON}>(isolate, input);
+  return Codec::Decode<glz::opts{}>(isolate, input);
 }

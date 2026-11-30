@@ -1,0 +1,96 @@
+///
+/// @testing Crate "sabre:yaml" Functionality.
+/// @describe Coordinates testing the builtin "yaml" crate.
+///
+
+// Sabre Modules
+import "sabre:yaml" as YAML;
+import "sabre:test" as Test;
+import "sabre:assert" as Assert;
+
+// - TEST CASES - //
+
+Test.suite("YAML.decode 'Any'", fn {
+    Test.case("YAML.decode 'Void'", fn {
+        Assert.equals(YAML.decode("null"), Void);
+    });
+
+    Test.case("YAML.decode 'Boolean'", fn {
+        Assert.equals(YAML.decode("true"), True);
+        Assert.equals(YAML.decode("false"), False);
+    });
+
+    Test.case("YAML.decode 'String'", fn {
+        Assert.equals(YAML.decode("''"), "");
+        Assert.equals(YAML.decode("foo"), "foo");
+    });
+
+    Test.case("YAML.decode 'Number'", fn {
+        Assert.equals(YAML.decode("0"), 0);
+        Assert.equals(YAML.decode("42"), 42);
+        Assert.equals(YAML.decode("-42"), -42);
+        Assert.equals(YAML.decode("  42"), 42);
+        Assert.equals(YAML.decode("42  "), 42);
+        Assert.equals(YAML.decode("\t42"), 42);
+        Assert.equals(YAML.decode("\r42"), 42);
+
+        Assert.equals(YAML.decode("0.0"), 0.0);
+        Assert.equals(YAML.decode("1.2"), 1.2);
+        Assert.equals(YAML.decode("-1.25"), -1.25);
+        Assert.equals(YAML.decode("  1.25"), 1.25);
+        Assert.equals(YAML.decode("1.25  "), 1.25);
+    });
+
+    Test.case("YAML.decode 'List'", fn {
+        let empty = YAML.decode("[]");
+        Assert.truthy(empty is List);
+        Assert.truthy(empty.empty());
+
+        let filled = YAML.decode("[0, 1, 2]");
+        Assert.truthy(filled is List); // validate
+        for (ii, nn in filled) Assert.equals(ii, nn);
+    });
+
+    Test.case("YAML.decode 'Object'", fn {
+        let object = YAML.decode("a: 10");
+        Assert.truthy(object is Object);
+        Assert.equals(object.a, 10);
+    });
+});
+
+Test.suite("YAML.encode 'Any'", fn {
+    Test.case("YAML.encode 'Void'", fn {
+        Assert.equals(YAML.encode(Void), "null");
+    });
+
+    Test.case("YAML.encode 'Boolean'", fn {
+        Assert.equals(YAML.encode(True), "true");
+        Assert.equals(YAML.encode(False), "false");
+    });
+
+    Test.case("YAML.encode 'String'", fn {
+        Assert.equals(YAML.encode(""), "''");
+        Assert.equals(YAML.encode("foo"), "foo");
+        Assert.equals(YAML.encode("\n"), "\"\\n\"");
+        Assert.equals(YAML.encode("\t"), "'\t'");
+    });
+
+    Test.case("YAML.encode 'Number'", fn {
+        Assert.equals(YAML.encode(0), "0");
+        Assert.equals(YAML.encode(42), "42");
+        Assert.equals(YAML.encode(-42), "-42");
+        Assert.equals(YAML.encode(0.0), "0");
+        Assert.equals(YAML.encode(1.25), "1.25");
+        Assert.equals(YAML.encode(-1.25), "-1.25");
+    });
+
+    Test.case("YAML.encode 'List'", fn {
+        Assert.equals(YAML.encode([]), "[]");
+        Assert.equals(YAML.encode([0, 1, 2]), "- 0\n- 1\n- 2\n");
+    });
+
+    Test.case("YAML.encode 'Object'", fn {
+        Assert.equals(YAML.encode({}), "{}");
+        // Assert.equals(YAML.encode({ a = "asd" }), "a: 10");
+    });
+});

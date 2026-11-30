@@ -1,0 +1,105 @@
+///
+/// @testing Crate "sabre:json" Functionality.
+/// @describe Coordinates testing the builtin "json" crate.
+///
+
+// Sabre Modules
+import "sabre:json" as JSON;
+import "sabre:test" as Test;
+import "sabre:assert" as Assert;
+
+// - TEST MOCKS - //
+
+namespace Mock {
+    //! Helper for defining stringified text.
+    export let quoted = fn (input: String): String => "\"{0}\"".fmt(input);
+};
+
+// - TEST CASES - //
+
+Test.suite("JSON.decode 'Any'", fn {
+    Test.case("JSON.decode 'Void'", fn {
+        Assert.equals(JSON.decode("null"), Void);
+    });
+
+    Test.case("JSON.decode 'Boolean'", fn {
+        Assert.equals(JSON.decode("true"), True);
+        Assert.equals(JSON.decode("false"), False);
+    });
+
+    Test.case("JSON.decode 'String'", fn {
+        Assert.equals(JSON.decode(Mock.quoted("")), "");
+        Assert.equals(JSON.decode(Mock.quoted("foo")), "foo");
+        Assert.equals(JSON.decode(Mock.quoted("\\n")), "\n");
+        Assert.equals(JSON.decode(Mock.quoted("\\t")), "\t");
+    });
+
+    Test.case("JSON.decode 'Number'", fn {
+        Assert.equals(JSON.decode("0"), 0);
+        Assert.equals(JSON.decode("42"), 42);
+        Assert.equals(JSON.decode("-42"), -42);
+        Assert.equals(JSON.decode("  42"), 42);
+        Assert.equals(JSON.decode("42  "), 42);
+        Assert.equals(JSON.decode("\t42"), 42);
+        Assert.equals(JSON.decode("\r42"), 42);
+
+        Assert.equals(JSON.decode("0.0"), 0.0);
+        Assert.equals(JSON.decode("1.2"), 1.2);
+        Assert.equals(JSON.decode("-1.25"), -1.25);
+        Assert.equals(JSON.decode("  1.25"), 1.25);
+        Assert.equals(JSON.decode("1.25  "), 1.25);
+    });
+
+    Test.case("JSON.decode 'List'", fn {
+        let empty = JSON.decode("[]");
+        Assert.truthy(empty is List);
+        Assert.truthy(empty.empty());
+
+        let filled = JSON.decode("[0, 1, 2]");
+        Assert.truthy(filled is List); // validate
+        for (ii, nn in filled) Assert.equals(ii, nn);
+    });
+
+    Test.case("JSON.decode 'Object'", fn {
+        let object = JSON.decode("{ \"a\": 10 }");
+        Assert.truthy(object is Object);
+        Assert.equals(object.a, 10);
+    });
+});
+
+Test.suite("JSON.encode 'Any'", fn {
+    Test.case("JSON.encode 'Void'", fn {
+        Assert.equals(JSON.encode(Void), "null");
+    });
+
+    Test.case("JSON.encode 'Boolean'", fn {
+        Assert.equals(JSON.encode(True), "true");
+        Assert.equals(JSON.encode(False), "false");
+    });
+
+    Test.case("JSON.encode 'String'", fn {
+        Assert.equals(JSON.encode(""), Mock.quoted(""));
+        Assert.equals(JSON.encode("foo"), Mock.quoted("foo"));
+        Assert.equals(JSON.encode("\n"), Mock.quoted("\\n"));
+        Assert.equals(JSON.encode("\t"), Mock.quoted("\\t"));
+    });
+
+    Test.case("JSON.encode 'Number'", fn {
+        Assert.equals(JSON.encode(0), "0");
+        Assert.equals(JSON.encode(42), "42");
+        Assert.equals(JSON.encode(-42), "-42");
+        Assert.equals(JSON.encode(0.0), "0");
+        Assert.equals(JSON.encode(1.25), "1.25");
+        Assert.equals(JSON.encode(-1.25), "-1.25");
+    });
+
+    Test.case("JSON.encode 'List'", fn {
+        Assert.equals(JSON.encode([]), "[]");
+        Assert.equals(JSON.encode([0, 1, 2]), "[0,1,2]");
+    });
+
+    Test.case("JSON.encode 'Object'", fn {
+        Assert.equals(JSON.encode({}), "{}");
+        Assert.equals(JSON.encode({ a = 10 }), "{\"a\":10}");
+    });
+});

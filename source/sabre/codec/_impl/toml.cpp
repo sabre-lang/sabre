@@ -11,7 +11,7 @@
 //  PUBLIC METHODS  //
 
 Sabre::Value::Any Sabre::Codec::TOML::encode(Runtime::Isolate *isolate, const Value::Any &input) {
-  return Codec::Encode<glz::opts{.format = glz::TOML}>(isolate, input);
+  return Codec::Encode<glz::toml::toml_opts{}>(isolate, input);
 }
 
 Sabre::Value::Any Sabre::Codec::TOML::decode(Runtime::Isolate *isolate, const String::Any &input) {
@@ -19,5 +19,5 @@ Sabre::Value::Any Sabre::Codec::TOML::decode(Runtime::Isolate *isolate, const St
 }
 
 Sabre::Value::Any Sabre::Codec::TOML::decode(Runtime::Isolate *isolate, const $::String::View &input) {
-  return Codec::Decode<glz::opts{.format = glz::TOML}>(isolate, input);
+  return Codec::Decode<glz::toml::toml_opts{}>(isolate, input);
 }
