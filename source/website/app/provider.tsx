@@ -12,5 +12,5 @@ const SearchDialog = dynamic(() => import('@/website/components/search').then(({
 /** Core Provider Component. */
 export interface Provider extends PropsWithChildren {}
 export function Provider({ children }: Provider) {
-    return <RootProvider children={children} search={{ SearchDialog }} />;
+    return <RootProvider children={children} search={{ SearchDialog, options: { type: 'static' } }} />;
 }

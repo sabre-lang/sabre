@@ -1,5 +1,5 @@
 /// Vendor Modules
-import { loader, update, VirtualFile } from 'fumadocs-core/source';
+import { loader, StaticSource, update, VirtualFile } from 'fumadocs-core/source';
 import { toFumadocsSource } from 'fumadocs-mdx/runtime/server';
 import { DocsCollectionEntry } from 'fumadocs-mdx/runtime/server';
 import { lucideIconsPlugin } from 'fumadocs-core/source/plugins/lucide-icons';
@@ -8,9 +8,11 @@ import { lucideIconsPlugin } from 'fumadocs-core/source/plugins/lucide-icons';
 import * as Collections from '@/collections/server';
 
 /// Website Modules
-import { Crate } from '@/website/crate';
 import { Product } from '@/website/product';
-import { Builtins } from '@/website/builtins';
+
+/// Registry Modules
+import { Registry as Crate } from '@/website/crate/registry';
+import { Registry as Builtins } from '@/website/builtins/registry';
 
 /** Source Loaders Available. */
 export namespace Source {
@@ -48,11 +50,11 @@ export namespace Source {
      */
     function m_rebuild<K extends string, S extends DocsCollectionEntry<K>>(baseDir: K, entries: S) {
         // prepare the source details to be used now
-        const source = entries.toFumadocsSource({ baseDir });
+        let source = entries.toFumadocsSource({ baseDir });
 
         // transform our items as necessary
-        if (baseDir === 'crates') Crate.Registry.transform(source);
-        if (baseDir === 'builtins') Builtins.Registry.transform(source);
+        if (baseDir === 'crates') source = Crate.transform(source) as any;
+        if (baseDir === 'builtins') source = Builtins.transform(source) as any;
 
         // finally return the resolved source
         return m_filter(source);
@@ -62,7 +64,7 @@ export namespace Source {
      * Handles filtering sources.
      * @param source                    Source to filter.
      */
-    function m_filter<T>(source: T): T {
+    function m_filter<T extends StaticSource>(source: T): T {
         // prepare the internal draft filter
         const filter = (file: VirtualFile) => {
             if (file.type === 'meta') return true;
@@ -72,7 +74,7 @@ export namespace Source {
         };
 
         // and rebuild our incoming source now
-        return update(source as unknown as any)
+        return update(source)
             .files((files) => files.filter(filter))
             .build() as T;
     }

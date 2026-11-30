@@ -16,7 +16,7 @@ import { Manifest } from '../manifest';
  */
 export type Property = React.PropsWithChildren<{ name: string; variant: Docify.Variant }>;
 export function Property({ children }: Property) {
-    return <React.Fragment children={children} />;
+    return <Fragment children={children} />;
 }
 
 /** Crate Documentation Component. */
@@ -28,7 +28,7 @@ export function Component({ name, children }: Component) {
 
     // if we have no outputs, show the user some custom content
     const empty = typeof manifest.project === 'undefined' || manifest.project.groups.length === 0;
-    if (empty) children = <p>This crate is current unimplemented and its details are pending.</p>;
+    if (empty) children = <p>This crate is current unimplemented and its details are pending...</p>;
 
     // remove all addendum items for usage
     const validate = (child: any) => React.isValidElement(child) && child.type === Property;

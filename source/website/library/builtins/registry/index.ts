@@ -3,6 +3,7 @@ import * as fs from 'node:fs';
 
 /// Vendor Modules
 import * as JSONC from 'jsonc-parser';
+import * as fumadocs from 'fumadocs-core/source';
 
 /// Website Modules
 import { Assets } from '@/website/assets';
@@ -77,25 +78,26 @@ export namespace Registry {
         // prepare a set of keyed items
         const keys = new Set<string>();
         const index = `${prefix}/index.mdx`;
-
-        // iteratively update the source files now
-        for (const file of source.files) {
+        const files = source.files.map((file) => {
             // ignore invalid file types
-            if (file.type === 'meta' || file.path === index) continue;
+            if (file.type === 'meta' || file.path === index) return file;
 
             // prepare the key to be used
-            const key = file.path.split('/')[1];
-            const { fields, statics } = resolve(key) ?? {};
+            const key = file.path.split('/')[0];
+            const { fields, statics } = resolve((keys.add(key), key)) ?? {};
 
             // rebuild the table-of-contents to be used
             const toc = [header].concat(m_seed('fields', fields), m_seed('statics', statics));
 
-            // bind the key and table as necessary now
-            (keys.add(key), (file.data.toc = toc));
-        }
+            // construct the result as necessary
+            return { ...file, data: { ...file.data, toc } };
+        });
 
         // attempt removing the collapsible items
-        for (const key of keys) source.files.push(TOC.meta(key, prefix));
+        for (const key of keys) files.push(TOC.meta(key));
+
+        // return the combined result now
+        return fumadocs.update({ ...source, files }).build();
     }
 
     //  PRIVATE METHODS  //

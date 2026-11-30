@@ -51,7 +51,7 @@ function m_define(dir: string, ...files: string[]) {
         docs: {
             schema: Schema.page,
             files: ['**/*.md', '**/*.mdx', ...files],
-            postprocess: { includeProcessedMarkdown: true },
+            postprocess: { includeProcessedMarkdown: false },
         },
     });
 }

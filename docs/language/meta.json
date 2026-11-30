@@ -26,6 +26,7 @@
         "toolkit/bundler",
         "toolkit/formatter",
         "toolkit/linting",
+        "toolkit/docify",
         "toolkit/tasks",
         "toolkit/upgrade",
         "---Examples---",

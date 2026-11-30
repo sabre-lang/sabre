@@ -1,6 +1,6 @@
 /// JSON Modules
-import { description as d } from '../../package.json';
 import { name, displayName } from '~/configs/extension.json';
+import { description as d } from '~/source/website/package.json';
 
 /** The Product Details. */
 export namespace Product {

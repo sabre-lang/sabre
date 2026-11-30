@@ -13,12 +13,12 @@
         "clean": "rimraf ../../dist/vscode"
     },
     "dependencies": {
-        "inversify": "^8.2.3",
+        "inversify": "^8.3.0",
         "reflect-metadata": "^0.2.2",
-        "vscode-languageclient": "^10.1.0",
-        "vscode-languageserver-protocol": "^3.18.2"
+        "vscode-languageclient": "^12.0.0",
+        "vscode-languageserver-protocol": "^3.18.7"
     },
     "devDependencies": {
-        "@types/vscode": "^1.134.0"
+        "@types/vscode": "^1.146.0"
     }
 }

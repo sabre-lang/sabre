@@ -20,8 +20,8 @@ export namespace TOC {
      * @param key                   Key to bind.
      * @param prefix                Prefix value.
      */
-    export function meta(key: string, prefix: string) {
-        const path = `${prefix}/${key}/meta.json`;
+    export function meta(key: string) {
+        const path = `${key}/meta.json`;
         const info = { path, fullPath: 'dummy.json' };
         return { type: 'meta', path, data: { info, collapsible: false } } as const;
     }
