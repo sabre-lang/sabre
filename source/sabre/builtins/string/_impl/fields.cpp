@@ -35,7 +35,7 @@ Sabre::Value::Any Sabre::Builtins::Field::bytes(Isolate *isolate, const Args &ar
 
 Sabre::Value::Any Sabre::Builtins::Field::empty(Isolate *isolate, const Args &args) {
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args.self());
-  return Number::Tagged(args.self<String::Any>().size() == 0);
+  return Value::Boolean(args.self<String::Any>().size() == 0);
 }
 
 Sabre::Value::Any Sabre::Builtins::Field::at(Isolate *isolate, const Args &args) {
