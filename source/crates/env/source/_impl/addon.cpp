@@ -63,6 +63,7 @@ SABRE_MM_DYLIB_METHOD(Environ, drop, isolate, args) {
   return Value::Boolean(dotenv->del(key.view()));
 }
 
+SABRE_MM_DYLIB_METHOD(Environ, cwd, isolate, ) { return String::Any(isolate, $::Path::current().string()); }
 SABRE_MM_DYLIB_METHOD(Environ, argv, isolate, ) {
   // prepare the arguments to be converted
   auto argv = isolate->options()->script.argv;

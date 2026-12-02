@@ -30,5 +30,8 @@ export let set = m_cast[fn (key: String, value: String) -> Void](env.set);
 //! @param key                  Key to remove.
 export let drop = m_cast[fn (key: String) -> Boolean](env.drop);
 
+//! @brief Utility for getting the current working directory.
+export let cwd = m_cast[fn -> String](env.cwd);
+
 //! @brief Gets a view of the current process arguments.
 export let argv = m_cast[fn -> List[String]](env.argv);

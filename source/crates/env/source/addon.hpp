@@ -10,6 +10,7 @@
   X(get)                        \
   X(set)                        \
   X(drop)                       \
+  X(cwd)                        \
   X(argv)
 
 //  NAMESPACES  //
