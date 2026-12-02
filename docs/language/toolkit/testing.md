@@ -10,7 +10,7 @@ description: Runs and collates all configured test-runners
 sabre test [options...]
 ```
 
-Runs unit-tests using Sabre' builtin test runner. When requested, any files that fulfill the `--pattern` are evaluated and the coinciding `sabre:test` cases will be queued and executed.
+Runs unit-tests using Sabre's builtin test runner. When requested, any files that fulfill the `--pattern` are evaluated and the coinciding `sabre:test` cases will be queued and executed.
 
 For more information in regard to setting up tests, check out the [`sabre:test`](/crates/test) crate.
 

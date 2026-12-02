@@ -49,7 +49,7 @@ let bar = fn { ... };
 let result = bar::async().await();
 ```
 
-When a future is awaited upon, Sabre' runtime queues the current thread isolate to be resolved when the future resolves.
+When a future is awaited upon, Sabre's runtime queues the current thread isolate to be resolved when the future resolves.
 
 With these combined features, Sabre has removed function coloring entirely, whilst also exposing syntax for additional execution policies (such as error handling).
 

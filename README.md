@@ -51,7 +51,7 @@ powershell -c "irm https://sabre.roessler.io/install.ps1 | iex"
 
 ## FAQ
 
-**Is there a roadmap for Sabre' development?**
+**Is there a roadmap for the development of Sabre?**
 
 Yes, you can see the [full roadmap](./docs/project/roadmap.md) for more details.
 

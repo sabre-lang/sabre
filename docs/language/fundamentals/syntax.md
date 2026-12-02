@@ -224,7 +224,7 @@ match (value) {
 };
 ```
 
-Unlike other `switch` statements, Sabre' `match` statement allows checking values against their runtime types (eg: `String`), or through a _guard_ function.
+Unlike other `switch` statements, Sabre's `match` statement allows checking values against their runtime types (eg: `String`), or through a _guard_ function.
 
 ### Classes
 

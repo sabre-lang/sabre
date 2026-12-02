@@ -51,9 +51,9 @@ description: A brief outline of the current bug-fixes, goals and other milestone
 |   ❌   | `sabre:chrono` | Temporal utilities.             | -                              |
 |   💀   | `sabre:env`    | Current process environment.    | -                              |
 |   ❌   | `sabre:ffi`    | Native library utilities.       | -                              |
-|   🚀   | `sabre:fs`     | Filesystem utilities.           | -                              |
+|   💀   | `sabre:fs`     | Filesystem utilities.           | -                              |
 |   ✅   | `sabre:gc`     | Garbage collection hooks.       | Additional statistics?         |
-|   🚀   | `sabre:json`   | JSON/JSONC parsing/serializing. | -                              |
+|   ⚪   | `sabre:json`   | JSON/JSONC parsing/serializing. | -                              |
 |   ❌   | `sabre:lint`   | Linting plugin bindings.        | -                              |
 |   ❌   | `sabre:math`   | Mathematics utilities.          | -                              |
 |   ⚪   | `sabre:mem`    | Virtual memory utilities.       | Buffers, allocators, ...       |
@@ -61,9 +61,9 @@ description: A brief outline of the current bug-fixes, goals and other milestone
 |   ❌   | `sabre:path`   | Filesystem path utilities.      | -                              |
 |   ❌   | `sabre:rng`    | Random number generators.       | -                              |
 |   ⚪   | `sabre:test`   | Testing suite framework.        | Skipping, lifecycle hooks, ... |
-|   🚀   | `sabre:toml`   | TOML parsing/serializing.       | -                              |
+|   ⚪   | `sabre:toml`   | TOML parsing/serializing.       | -                              |
 |   ✅   | `sabre:uuid`   | UUID generators/validators.     | Should there be a validator?   |
-|   🚀   | `sabre:yaml`   | YAML parsing/serializing.       | -                              |
+|   ⚪   | `sabre:yaml`   | YAML parsing/serializing.       | -                              |
 
 ## Tooling
 

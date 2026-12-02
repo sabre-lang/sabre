@@ -34,16 +34,12 @@ sabre upgrade --tag latest  # upgrades to the latest version
 sabre upgrade --remove      # removes Sabre from your system
 ```
 
-<Callout>
+Sabre can also be manually be removed by deleting the local `.sabre` directory:
 
-    **Note:** To manually remove Sabre
+```shell tab="Linux / Darwin"
+rm -rf ~/.sabre
+```
 
-    ```shell tab="Linux / Darwin"
-    rm -rf ~/.sabre
-    ```
-
-    ```batch tab="Windows"
-    rmdir /s /q $HOME\.sabre
-    ```
-
-</Callout>
+```batch tab="Windows"
+rmdir /s /q $HOME\.sabre
+```
