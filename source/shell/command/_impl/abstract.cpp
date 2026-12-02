@@ -18,13 +18,15 @@ void Shell::Command::Abstract::m_common(CLI::App *command, Sabre::Runtime::Optio
   if (!runtime) return;
 
   // prepare the basic environment flag to be used
+  auto cwd = [](const auto &cwd) { std::filesystem::current_path(cwd); };
   command->add_option("--env", options->script.dotenv)->expected(0, -1);
+  command->add_option_function<$::FS::Path>("--cwd", cwd)->check(CLI::ExistingDirectory);
 
   // add the linting flag to be used now
   command->add_flag("--lint", options->flags.lint);
-
-  auto hints = [severity = &options->diagnostics.severity] { *severity = Sabre::Diagnostic::Severity::HINT; };
-  command->add_flag_callback("--hints", hints); // allows showing additional linting details where possible
+  command->add_flag_callback("--hints", [severity = &options->diagnostics.severity] {
+    *severity = Sabre::Diagnostic::Severity::HINT;
+  });
 
   // prepare the baseline runtime flags
   command->add_flag("--optless", options->flags.optless);

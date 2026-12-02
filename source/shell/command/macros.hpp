@@ -8,6 +8,7 @@
 
 /// @brief Common Bundle Options.
 #define SHELL_XX_OPTIONS_BUNDLE(X)                               \
+  X("--cwd", "Set the project directory")                        \
   X("--env", "Set environment file to inherit")                  \
   X("--lint", "Force extra linting to occur")                    \
   X("--hints", "Allows showing extra linting hints")             \
