@@ -1,5 +1,5 @@
 {
-    "version": "0.4.1",
+    "version": "0.5.0",
     "name": "@sabre/ffi",
     "main": "library/_main.sabre",
     "describe": "Bindings to call native libraries from Sabre"

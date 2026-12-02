@@ -1,5 +1,5 @@
 {
-    "version": "0.4.1",
+    "version": "0.5.0",
     "name": "@sabre/fs",
     "main": "library/_main.sabre",
     "describe": "Utilities for manipulating the underlying filesystem"
