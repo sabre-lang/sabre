@@ -151,8 +151,8 @@ SABRE_MM_ENGINE_EXECUTE(BINOP_BANDI, isolate, frame, unqualified) { MM_BINARY_EX
 SABRE_MM_ENGINE_EXECUTE(BINOP_SHLI, isolate, frame, unqualified) { MM_BINARY_EXECUTE(FAST, <<, MM_BINARY_OPERATOR); }
 SABRE_MM_ENGINE_EXECUTE(BINOP_SHRI, isolate, frame, unqualified) { MM_BINARY_EXECUTE(FAST, >>, MM_BINARY_OPERATOR); }
 
-SABRE_MM_ENGINE_EXECUTE(BINOP_LOR, isolate, frame, unqualified) { MM_LOGICAL_HANDLER(&&); }
-SABRE_MM_ENGINE_EXECUTE(BINOP_LAND, isolate, frame, unqualified) { MM_LOGICAL_HANDLER(||); }
+SABRE_MM_ENGINE_EXECUTE(BINOP_LOR, isolate, frame, unqualified) { MM_LOGICAL_HANDLER(||); }
+SABRE_MM_ENGINE_EXECUTE(BINOP_LAND, isolate, frame, unqualified) { MM_LOGICAL_HANDLER(&&); }
 
 SABRE_MM_ENGINE_EXECUTE(TEST_EQ, isolate, frame, unqualified) { MM_EQUALITY_HANDLER(==); }
 SABRE_MM_ENGINE_EXECUTE(TEST_NE, isolate, frame, unqualified) { MM_EQUALITY_HANDLER(!=); }
