@@ -86,6 +86,24 @@ Sabre::Value::Any Sabre::Builtins::Field::slice(Isolate *isolate, const Args &ar
   return String::Any(isolate, self.view().substr(start, stop - start));
 }
 
+Sabre::Value::Any Sabre::Builtins::Field::split(Isolate *isolate, const Args &args) {
+  // prepare the underlying assertions
+  SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);
+  SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args.self());
+  SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
+
+  // pull out the details to be split
+  auto self = args.self<String::Any>();
+  auto delimiter = args.at<String::Any>(0);
+
+  // split into a simple iterable view
+  auto predicate = [&](auto &&part) -> Value::Any { return String::Any(isolate, $::String::View(part)); };
+  auto parts = $::Ranges::To(self.view() | std::views::split(delimiter.view()) | std::views::transform(predicate));
+
+  // and convert into a suitable list result now
+  return isolate->create<Iterable::List>(parts);
+}
+
 Sabre::Value::Any Sabre::Builtins::Field::compare(Isolate *isolate, const Args &args) {
   // prepare the underlying assertions
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);

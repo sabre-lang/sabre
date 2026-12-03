@@ -101,6 +101,16 @@ Sabre::Type::Entity Sabre::Builtins::Field::filter(const Self *self) {
   return TN::function(TN::list(self->constraints(0)), callback);
 }
 
+Sabre::Type::Entity Sabre::Builtins::Field::join(const Self *) {
+  return TN::function(TN::string(), TN::optional(TN::string()));
+}
+
+Sabre::Type::Entity Sabre::Builtins::Field::sort(const Self *self) {
+  auto T = self->constraints(0); // alias constraint
+  auto callback = TN::function(TN::boolean(), T, T);
+  return TN::function(TN::list(T), callback);
+}
+
 Sabre::Type::Entity Sabre::Builtins::Field::reverse(const Self *self) {
   return {TN::function(TN::list(self->constraints(0)))};
 }

@@ -88,6 +88,18 @@ SABRE_XX_FIELDS_DESCRIBE("Filters a `List` with a given predicate callback.")
 SABRE_XX_FIELDS_FOOTER()
 
 SABRE_XX_FIELDS_HEADER()
+SABRE_XX_FIELDS_DEFINE(join)
+SABRE_XX_FIELDS_TYPEDEF("fn (delimiter?: String) -> String")
+SABRE_XX_FIELDS_DESCRIBE("Concatenates all elements in a `List` into a singular delimited `String` value.")
+SABRE_XX_FIELDS_FOOTER()
+
+SABRE_XX_FIELDS_HEADER()
+SABRE_XX_FIELDS_DEFINE(sort)
+SABRE_XX_FIELDS_TYPEDEF("fn (callback: fn (T, T) -> Boolean) -> List[T]")
+SABRE_XX_FIELDS_DESCRIBE("Orders each value in a `List` based on a given predicate callback.")
+SABRE_XX_FIELDS_FOOTER()
+
+SABRE_XX_FIELDS_HEADER()
 SABRE_XX_FIELDS_DEFINE(reverse)
 SABRE_XX_FIELDS_TYPEDEF("fn -> List[T]")
 SABRE_XX_FIELDS_DESCRIBE("Reverses a `List` value.")

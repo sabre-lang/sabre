@@ -281,6 +281,61 @@ Sabre::Value::Any Sabre::Builtins::Field::filter(Isolate *isolate, const Args &a
   return isolate->create<Iterable::List>(filtered);
 }
 
+Sabre::Value::Any Sabre::Builtins::Field::join(Isolate *isolate, const Args &args) {
+  // ensure some conditions about the list
+  SABRE_MM_ASSERT_TYPEOF(isolate, Iterable::List, args.self());
+
+  // prepare a string-stream to convert our values now
+  std::stringstream oss = {};
+
+  // attempt resolving a suitable delimiter (allow defaulting)
+  auto segments = args.self<Iterable::List>().span();
+  auto delimiter = args.at<String::Any>(0, String::Small(","));
+
+  // iteratively convert each value into a string and merge
+  for (const auto &[ii, value] : $::Ranges::Each(segments)) {
+    if (ii > 0) oss << delimiter.view();
+    oss << value; // append current value
+  }
+
+  // construct the resulting string value now
+  return String::Any(isolate, oss.str());
+}
+
+Sabre::Value::Any Sabre::Builtins::Field::sort(Isolate *isolate, const Args &args) {
+  // ensure some conditions about the list
+  SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);
+  SABRE_MM_ASSERT_TYPEOF(isolate, Iterable::List, args.self());
+  SABRE_MM_ASSERT_TYPEOF(isolate, Function::Any, args[0]);
+
+  // pull out our details to be used now
+  auto self = args.self<Iterable::List>();
+  auto callback = args.at<Function::Any>(0);
+
+  // prepare a passthrough structure to be used
+  auto passthrough = Args(2);
+
+  // messiness to allow stopping mid-sorting
+  struct Stop : std::exception {};
+
+  // attempt sorting based on the given callback
+  try {
+    std::ranges::sort(self.values(), [&](const Value::Any &left, const Value::Any &right) -> bool {
+      passthrough[0] = left, passthrough[1] = right;
+      auto result = isolate->invoke(callback, passthrough);
+      return $_LIKELY(result.pointer().okay()) ? result.truthiness() : throw Stop();
+    });
+  }
+
+  // received a token to exit, so declare a failure
+  catch (const Stop &) {
+    return Value::Failure();
+  }
+
+  // return the original list instance now
+  return self;
+}
+
 Sabre::Value::Any Sabre::Builtins::Field::reverse(Isolate *isolate, const Args &args) {
   // ensure some conditions about the list
   SABRE_MM_ASSERT_TYPEOF(isolate, Iterable::List, args.self());

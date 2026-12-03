@@ -38,6 +38,8 @@ Sabre::Type::Entity Sabre::Builtins::Field::slice() {
   return TN::function(TN::string(), index, index);
 }
 
+Sabre::Type::Entity Sabre::Builtins::Field::split() { return TN::function(TN::list(TN::string()), TN::string()); }
+
 Sabre::Type::Entity Sabre::Builtins::Field::compare() { return TN::function(TN::number(), TN::string()); }
 Sabre::Type::Entity Sabre::Builtins::Field::contains() {
   return TN::function(TN::boolean(), TN::string(), TN::optional(TN::number()));

@@ -40,6 +40,12 @@ SABRE_XX_FIELDS_DESCRIBE("Creates a section of a `String` indicated by a given r
 SABRE_XX_FIELDS_FOOTER()
 
 SABRE_XX_FIELDS_HEADER()
+SABRE_XX_FIELDS_DEFINE(split)
+SABRE_XX_FIELDS_TYPEDEF("fn (delimiter: String) -> List[String]")
+SABRE_XX_FIELDS_DESCRIBE("Divides a `String` into an ordered list of delimited segments.")
+SABRE_XX_FIELDS_FOOTER()
+
+SABRE_XX_FIELDS_HEADER()
 SABRE_XX_FIELDS_DEFINE(compare)
 SABRE_XX_FIELDS_TYPEDEF("fn (other: String) -> Number")
 SABRE_XX_FIELDS_DESCRIBE("Compares the difference between a `String` and another.")
