@@ -161,6 +161,11 @@ Sabre::Type::New::function(const Erased &returns, const Entity &first, const Ent
 }
 
 $::Shared::Pointer<Sabre::Type::Callable>
+Sabre::Type::New::function(const Erased &returns, const Entity &first, const Entity &second, const Entity &third) {
+  return function(returns, std::vector<Entity>({first, second, third}));
+}
+
+$::Shared::Pointer<Sabre::Type::Callable>
 Sabre::Type::New::function(const Erased &returns, const std::vector<Entity> &parameters) {
   return $::Shared::New<Callable>(returns, parameters);
 }
@@ -177,6 +182,11 @@ $::Shared::Pointer<Sabre::Type::Callable> Sabre::Type::New::variadic(const Erase
 $::Shared::Pointer<Sabre::Type::Callable>
 Sabre::Type::New::variadic(const Erased &returns, const Entity &first, const Entity &second) {
   return variadic(returns, std::vector<Entity>({first, second}));
+}
+
+$::Shared::Pointer<Sabre::Type::Callable>
+Sabre::Type::New::variadic(const Erased &returns, const Entity &first, const Entity &second, const Entity &third) {
+  return variadic(returns, std::vector<Entity>({first, second, third}));
 }
 
 $::Shared::Pointer<Sabre::Type::Callable>

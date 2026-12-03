@@ -167,6 +167,7 @@ struct New : public $::Ensure::Static {
   static $::Shared::Pointer<Callable> function(const Erased &returns, const Entity &first);
   static $::Shared::Pointer<Callable> function(const Erased &returns, const std::vector<Entity> &parameters);
   static $::Shared::Pointer<Callable> function(const Erased &returns, const Entity &first, const Entity &second);
+  static $::Shared::Pointer<Callable> function(const Erased &returns, const Entity &, const Entity &, const Entity &);
 
   /**
    * @brief Constructs a variadic callable typing.
@@ -178,6 +179,7 @@ struct New : public $::Ensure::Static {
   static $::Shared::Pointer<Callable> variadic(const Erased &returns, const Entity &first);
   static $::Shared::Pointer<Callable> variadic(const Erased &returns, const std::vector<Entity> &parameters);
   static $::Shared::Pointer<Callable> variadic(const Erased &returns, const Entity &first, const Entity &second);
+  static $::Shared::Pointer<Callable> variadic(const Erased &returns, const Entity &, const Entity &, const Entity &);
 
   /**
    * @brief Handles merging two types into a union.

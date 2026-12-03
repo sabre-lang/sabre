@@ -1,6 +1,20 @@
 /// Builtins Includes
 #include "sabre/builtins/_inline/defines.ipp"
 
+//  MACROS  //
+
+SABRE_XX_STATICS_HEADER()
+SABRE_XX_STATICS_DEFINE(get)
+SABRE_XX_STATICS_TYPEDEF("fn [T = Any](object: Any, key: String) -> T")
+SABRE_XX_STATICS_DESCRIBE("Dynamicall gets an attribute from a given value.")
+SABRE_XX_STATICS_FOOTER()
+
+SABRE_XX_STATICS_HEADER()
+SABRE_XX_STATICS_DEFINE(set)
+SABRE_XX_STATICS_TYPEDEF("fn [T = Any](object: Any, key: String, value: T) -> T")
+SABRE_XX_STATICS_DESCRIBE("Dynamically sets an attribute for a given value.")
+SABRE_XX_STATICS_FOOTER()
+
 //  UNDEFINES  //
 
 /// Builtins Includes
