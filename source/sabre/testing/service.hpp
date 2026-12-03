@@ -62,6 +62,12 @@ private:
   int32_t m_invoke(const Options &options);
 };
 
+/**
+ * @brief Denotes if testing is enabled.
+ * @param isolate               Runtime isolate.
+ */
+bool Enabled(Runtime::Isolate *isolate) noexcept;
+
 } // namespace Sabre::Testing
 
 #endif

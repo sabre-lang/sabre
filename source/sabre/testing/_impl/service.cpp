@@ -9,6 +9,12 @@
 Sabre::Testing::Service::Service() : Service($::Global::get<Runtime::Container>()) {}
 Sabre::Testing::Service::Service(XI::Container *services) : m_services(services), m_storage(*m_services) {}
 
+//  PUBLIC METHODS  //
+
+bool Sabre::Testing::Enabled(Runtime::Isolate *isolate) noexcept {
+  return isolate->service<XI::Container>()->exists<Service>();
+}
+
 //  PRIVATE METHODS  //
 
 int32_t Sabre::Testing::Service::m_launch() { return m_services->get<Async::Service>()->launch<Entry>(m_services); }

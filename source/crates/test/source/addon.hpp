@@ -34,12 +34,6 @@ private:
   CRATE_XX_TEST_METHODS(SABRE_MM_DYLIB_DEFINE)
 
   /**
-   * @brief Handles validating testing is enabled.
-   * @param isolate                 Runtime isolate.
-   */
-  static bool m_enabled(Runtime::Isolate *isolate);
-
-  /**
    * @brief Handles registering tests.
    * @param isolate                 Runtime isolate.
    * @param args                    Function arguments.

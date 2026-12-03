@@ -15,7 +15,7 @@ SABRE_MM_DYLIB_ADDON(Test, CRATE_XX_TEST_METHODS)
 
 SABRE_MM_DYLIB_METHOD(Test, case, isolate, args) {
   // ensure testing is enabled before continuing
-  if (!m_enabled(isolate)) return Value::Void();
+  if (!Testing::Enabled(isolate)) return Value::Void();
 
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1); // get named
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
@@ -26,7 +26,7 @@ SABRE_MM_DYLIB_METHOD(Test, case, isolate, args) {
 
 SABRE_MM_DYLIB_METHOD(Test, skip, isolate, args) {
   // ensure testing is enabled before continuing
-  if (!m_enabled(isolate)) return Value::Void();
+  if (!Testing::Enabled(isolate)) return Value::Void();
 
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1); // get named
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
@@ -37,7 +37,7 @@ SABRE_MM_DYLIB_METHOD(Test, skip, isolate, args) {
 
 SABRE_MM_DYLIB_METHOD(Test, todo, isolate, args) {
   // ensure testing is enabled before continuing
-  if (!m_enabled(isolate)) return Value::Void();
+  if (!Testing::Enabled(isolate)) return Value::Void();
 
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1); // get named
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
@@ -48,7 +48,7 @@ SABRE_MM_DYLIB_METHOD(Test, todo, isolate, args) {
 
 SABRE_MM_DYLIB_METHOD(Test, bench, isolate, args) {
   // ensure testing is enabled before continuing
-  if (!m_enabled(isolate)) return Value::Void();
+  if (!Testing::Enabled(isolate)) return Value::Void();
 
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1); // get named
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
@@ -67,7 +67,7 @@ SABRE_MM_DYLIB_METHOD(Test, bench, isolate, args) {
 
 SABRE_MM_DYLIB_METHOD(Test, suite, isolate, args) {
   // ensure testing is enabled before continuing
-  if (!m_enabled(isolate)) return Value::Void();
+  if (!Testing::Enabled(isolate)) return Value::Void();
 
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1); // get named
   SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
@@ -88,10 +88,6 @@ SABRE_MM_DYLIB_METHOD(Test, suite, isolate, args) {
 }
 
 //  PRIVATE METHODS  //
-
-bool Sabre::Package::Test::m_enabled(Runtime::Isolate *isolate) {
-  return isolate->service<XI::Container>()->exists<Testing::Service>();
-}
 
 Sabre::Testing::Case *Sabre::Package::Test::m_register(Runtime::Isolate *isolate, const Function::Args &args) {
   auto name = $::String::Buffer(args.at<String::Any>(0).view());
