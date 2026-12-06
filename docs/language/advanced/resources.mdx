@@ -13,49 +13,45 @@ Sabre supports explicitly handling disposable resources through the `use` declar
 Suppose that we want to process some work that requires us to create a temporary file, open that file, perform various operations, then close and delete it.
 
 ```sabre
+// Dynamic Modules
+import "dylib:fs" as fs;
+
 // Here is a worker that performs some operations.
 export let worker = fn (args...) {
     // We instantiate the temp-file.
-    let path = "/some/temp/file.txt";
-    let file = fs_open(path, "w+");
+    let fp = fs.temp_file();
 
     // Using the file ...
 
     // And on completion, close and delete it.
-    fs_close(file);
-    fs_unlink(file);
+    fs.remove_entry(fp);
 };
 ```
-
-<Callout title="Note">
-    The `fs_open`, `fs_close` and `fs_unlink` methods are placeholders as the file-system library has not yet been
-    implemented.
-</Callout>
 
 For now this works well, however once we start adding early exit conditions, we also start to duplicate the clean-up code.
 
 ```sabre
+// Dynamic Modules
+import "dylib:fs" as fs;
+
 // Here is a worker that performs some operations.
 export let worker = fn (args...) {
     // We instantiate the temp-file.
-    let path = "/some/temp/file.txt";
-    let file = fs_open(path, "w+");
+    let fp = fs.temp_file();
 
     // Using the file ...
     if (condition()) {
         // Do some specialized work ...
 
         // And on completion, close and delete it.
-        fs_close(file);
-        fs_unlink(file);
+        fs.remove_entry(fp);
         return;
     }
 
     // Else-wise using the file ...
 
     // And on completion, close and delete it.
-    fs_close(file);
-    fs_unlink(file);
+    fs.remove_entry(fp);
 };
 ```
 
@@ -66,24 +62,27 @@ Since Sabre does not natively provide a `try...catch...finally`, the solution to
 To simplify our example, let's start by making a temporary file resource.
 
 ```sabre
+// Dynamic Modules
+import "dylib:fs" as fs;
+
 // We want our class to ensure it implements the disposable attribute.
-export class TempFile(path: String) implements Disposable {
+export class Temporary(prefix?: String, suffix?: String) implements Disposable {
     // - PROPERTIES - //
 
-    private let m_path = path;
-    private let m_handle = fs_open(path, "w+");
+    private let m_path = fs.temp_file(prefix, suffix);
 
     // - OPERATORS - //
 
     #[Operator.dispose]
-    private let m_dispose = fn {
-        fs_close(Self.m_path);
-        fs_unlink(Self.m_path);
-    };
+    private let m_dispose = fn => fs.remove_entry(m_path);
 };
 ```
 
 By declaring a class that implements the `Disposable` interface, and attaching a disposal callback through the use of a [compile-time attribute](/language/fundamentals/attributes), allows us to now have access to the `use` declaration.
+
+<Callout title="Note">
+    The above definition is almost exactly how the resource returned from `sabre:fs.temp_file` works.
+</Callout>
 
 ## Scoping Resources
 
@@ -93,8 +92,7 @@ In conjunction with the `TempFile` class and the `use` declaration, we can now w
 // Here is a worker that performs some operations.
 export let worker = fn (args...) {
     // We instantiate the temp-file.
-    let path = "/some/temp/file.txt";
-    use file = TempFile(path);
+    use temporary = TempFile();
 
     // Using the file ...
     if (condition()) {

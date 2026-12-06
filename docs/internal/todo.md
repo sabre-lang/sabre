@@ -2,7 +2,6 @@
 
 Here is a basic list of tasks that I would like to implement for Sabre. The immediate tasks are required as-soon-as-possible, whilst the others are marked with their necessaity.
 
-- [ ] Update the current [resources](../language/advanced/resources.mdx) documentation since it is currently outdated
 - [ ] Update documentation with more information for the [advanced](../language/advanced/) items since currently empty
 - [ ] Allow searching through [builtins](../builtins/index.mdx) and [crates](../crates/index.mdx) documentation sections since currently not available
 - [ ] Add `engine` compatibility check from `_crate.jsonc` manifest file. This will ensure correct compatibility between a project and Sabre
