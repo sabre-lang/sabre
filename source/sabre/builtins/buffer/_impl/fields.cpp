@@ -39,6 +39,54 @@ Sabre::Value::Any Sabre::Builtins::Field::back(Isolate *isolate, const Args &arg
   return Number::Tagged(self.back()); // can validly get
 }
 
+Sabre::Value::Any Sabre::Builtins::Field::get(Isolate *isolate, const Args &args) {
+  SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);
+  SABRE_MM_ASSERT_TYPEOF(isolate, Number::Tagged, args[0]);
+  SABRE_MM_ASSERT_TYPEOF(isolate, Iterable::Buffer, args.self());
+
+  // pull out our necessary items now
+  auto self = args.self<Iterable::Buffer>();
+  auto numeric = args.at<Number::Tagged>(0);
+
+  // attempt resolving a suitable index value now
+  auto index = static_cast<int64_t>(numeric);
+  auto size = static_cast<int64_t>(self.size());
+
+  // attempt updating the index if negative at all
+  if (index < 0) index += size;
+
+  // fail if the index is out of the available bounds
+  SABRE_MM_ASSERT_INDEX(isolate, size, index);
+
+  // attempt resolving the necessary value now
+  return Number::Tagged(self.get(index));
+}
+
+Sabre::Value::Any Sabre::Builtins::Field::set(Isolate *isolate, const Args &args) {
+  SABRE_MM_ASSERT_ARGC(isolate, args.size(), 2);
+  SABRE_MM_ASSERT_TYPEOF(isolate, Number::Tagged, args[0]);
+  SABRE_MM_ASSERT_TYPEOF(isolate, Number::Tagged, args[1]);
+  SABRE_MM_ASSERT_TYPEOF(isolate, Iterable::Buffer, args.self());
+
+  // pull out our necessary items now
+  auto self = args.self<Iterable::Buffer>();
+  auto numeric = args.at<Number::Tagged>(0);
+  auto value = args.at<Number::Tagged>(1).value();
+
+  // attempt resolving a suitable index value now
+  auto index = static_cast<int64_t>(numeric);
+  auto size = static_cast<int64_t>(self.size());
+
+  // attempt updating the index if negative at all
+  if (index < 0) index += size;
+
+  // fail if the index is out of the available bounds
+  SABRE_MM_ASSERT_INDEX(isolate, size, index);
+
+  // attempt resolving the necessary value now
+  return Number::Tagged(self.set(index, static_cast<uint8_t>(value)));
+}
+
 Sabre::Value::Any Sabre::Builtins::Field::map(Isolate *isolate, const Args &args) {
   // ensure some conditions about the list
   SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);

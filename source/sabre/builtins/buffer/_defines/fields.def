@@ -28,6 +28,18 @@ SABRE_XX_FIELDS_DESCRIBE("Gets the last element of a `Buffer` value.")
 SABRE_XX_FIELDS_FOOTER()
 
 SABRE_XX_FIELDS_HEADER()
+SABRE_XX_FIELDS_DEFINE(get)
+SABRE_XX_FIELDS_TYPEDEF("fn (index: Number) -> Number")
+SABRE_XX_FIELDS_DESCRIBE("Gets a byte from a `Buffer` by index.")
+SABRE_XX_FIELDS_FOOTER()
+
+SABRE_XX_FIELDS_HEADER()
+SABRE_XX_FIELDS_DEFINE(set)
+SABRE_XX_FIELDS_TYPEDEF("fn (index: Number, value: Number) -> Number")
+SABRE_XX_FIELDS_DESCRIBE("Sets a byte in a `List` by index.")
+SABRE_XX_FIELDS_FOOTER()
+
+SABRE_XX_FIELDS_HEADER()
 SABRE_XX_FIELDS_DEFINE(map)
 SABRE_XX_FIELDS_TYPEDEF("fn (callback: fn (Number, Number?) -> Number) -> Buffer")
 SABRE_XX_FIELDS_DESCRIBE("Mutates each element in a `Buffer` with a given transformation callback.")

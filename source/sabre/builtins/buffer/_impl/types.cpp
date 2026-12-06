@@ -29,6 +29,9 @@ Sabre::Type::Entity Sabre::Builtins::Field::empty() { return TN::function(TN::bo
 Sabre::Type::Entity Sabre::Builtins::Field::front() { return TN::function(TN::number()); }
 Sabre::Type::Entity Sabre::Builtins::Field::back() { return TN::function(TN::number()); }
 
+Sabre::Type::Entity Sabre::Builtins::Field::get() { return TN::function(TN::number(), TN::number()); }
+Sabre::Type::Entity Sabre::Builtins::Field::set() { return TN::function(TN::number(), TN::number(), TN::number()); }
+
 Sabre::Type::Entity Sabre::Builtins::Field::map() {
   // prepare the incoming values now
   auto index = TN::optional(TN::number());
