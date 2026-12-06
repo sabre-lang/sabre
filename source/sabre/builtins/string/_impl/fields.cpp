@@ -3,6 +3,7 @@
 
 /// Builtin Includes
 #include "sabre/builtins/_inline/assert.ipp"
+#include "sabre/string/common.hpp"
 
 //  TYPEDEFS  //
 
@@ -162,6 +163,40 @@ Sabre::Value::Any Sabre::Builtins::Field::ends_with(Isolate *isolate, const Args
 
   // check if the haystack contains the needle
   return Value::Boolean(haystack.view().ends_with(needle.view()));
+}
+
+Sabre::Value::Any Sabre::Builtins::Field::first_index_of(Isolate *isolate, const Args &args) {
+  // ensure some conditions about the list
+  SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);
+  SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args.self());
+  SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
+
+  // pull out the incoming values now
+  auto self = args.self<String::Any>();
+  auto needle = args.at<String::Any>(0);
+
+  // attempt finding our needle now
+  auto index = self.view().find_first_of(needle.view());
+
+  // return a suitable result now
+  return Number::Tagged(index == $::String::Term ? -1 : index);
+}
+
+Sabre::Value::Any Sabre::Builtins::Field::last_index_of(Isolate *isolate, const Args &args) {
+  // ensure some conditions about the list
+  SABRE_MM_ASSERT_ARGC(isolate, args.size(), 1);
+  SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args.self());
+  SABRE_MM_ASSERT_TYPEOF(isolate, String::Any, args[0]);
+
+  // pull out the incoming values now
+  auto self = args.self<String::Any>();
+  auto needle = args.at<String::Any>(0);
+
+  // attempt finding our needle now
+  auto index = self.view().find_last_of(needle.view());
+
+  // return a suitable result now
+  return Number::Tagged(index == $::String::Term ? -1 : index);
 }
 
 Sabre::Value::Any Sabre::Builtins::Field::to_upper(Isolate *isolate, const Args &args) {

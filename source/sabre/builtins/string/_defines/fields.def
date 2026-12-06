@@ -70,6 +70,18 @@ SABRE_XX_FIELDS_DESCRIBE("Determines if a `String` ends with a matching needle v
 SABRE_XX_FIELDS_FOOTER()
 
 SABRE_XX_FIELDS_HEADER()
+SABRE_XX_FIELDS_DEFINE(first_index_of)
+SABRE_XX_FIELDS_TYPEDEF("fn (needle: String) -> Number")
+SABRE_XX_FIELDS_DESCRIBE("Finds the first index in a `String` that matches a given needle.")
+SABRE_XX_FIELDS_FOOTER()
+
+SABRE_XX_FIELDS_HEADER()
+SABRE_XX_FIELDS_DEFINE(last_index_of)
+SABRE_XX_FIELDS_TYPEDEF("fn (needle: String) -> Number")
+SABRE_XX_FIELDS_DESCRIBE("Finds the last index in a `String` that matches a given needle.")
+SABRE_XX_FIELDS_FOOTER()
+
+SABRE_XX_FIELDS_HEADER()
 SABRE_XX_FIELDS_DEFINE(to_lower)
 SABRE_XX_FIELDS_TYPEDEF("fn -> String")
 SABRE_XX_FIELDS_DESCRIBE("Converts a `String` to lower-case.")

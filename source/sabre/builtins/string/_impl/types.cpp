@@ -48,6 +48,9 @@ Sabre::Type::Entity Sabre::Builtins::Field::contains() {
 Sabre::Type::Entity Sabre::Builtins::Field::starts_with() { return ends_with(); }
 Sabre::Type::Entity Sabre::Builtins::Field::ends_with() { return TN::function(TN::boolean(), TN::string()); }
 
+Sabre::Type::Entity Sabre::Builtins::Field::first_index_of() { return last_index_of(); }
+Sabre::Type::Entity Sabre::Builtins::Field::last_index_of() { return TN::function(TN::number(), TN::string()); }
+
 Sabre::Type::Entity Sabre::Builtins::Field::to_lower() { return TN::function(TN::string()); }
 Sabre::Type::Entity Sabre::Builtins::Field::to_upper() { return TN::function(TN::string()); }
 
