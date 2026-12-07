@@ -35,8 +35,9 @@ public:
 
   //  PUBLIC METHODS  //
 
-  /// @brief Gets the current readonly state.
+  /// @brief Gets/sets the current readonly state.
   inline constexpr bool readonly() const noexcept { return m_readonly; }
+  inline constexpr void readonly(bool state) noexcept { m_readonly = state; }
 
   /**
    * @brief Handles getting the value.

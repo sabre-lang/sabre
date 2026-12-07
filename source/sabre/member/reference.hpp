@@ -20,15 +20,26 @@ class Reference : public Descriptor {
 public:
   //  CONSTRUCTORS  //
 
-  /// @brief Do not allow constructing empty references.
-  explicit Reference() = delete;
+  /**
+   * @brief Constructs an initial reference.
+   * @param readonly          Readonly state.
+   */
+  explicit Reference(bool readonly = false) : Reference(Value::Void(), readonly) {}
+
+  /**
+   * @brief Constructs a member reference.
+   * @param value             Reference value.
+   * @param readonly          Readonly state.
+   */
+  explicit Reference(const Value::Any &value, bool readonly = false) :
+      Descriptor(readonly), m_reference(value), m_key("<unknown>") {}
 
   /**
    * @brief Constructs an initial reference.
    * @param key               Reference key.
    * @param readonly          Readonly state.
    */
-  explicit Reference(const $::String::View &key, bool readonly = false) : Descriptor(readonly), m_key(key) {}
+  explicit Reference(const $::String::View &key, bool readonly = false) : Reference(key, Value::Void(), readonly) {}
 
   /**
    * @brief Constructs a member reference.
