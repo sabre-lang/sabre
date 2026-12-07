@@ -28,6 +28,7 @@ Todo...
 - Added: New `String.last_index_of` method for getting last index of a substring in a `String` value.
 - Fixed: The `String.empty` method now correctly returns a `Boolean` instead of a `Number` value.
 - Fixed: The `||` and `&&` bytecode methods have now been swapped to their correct handlers.
+- Fixed: Destructured imports can now be safely used as leaked values. Previously this would cause a compilation panic.
 
 <h4>Crate / sabre:env</h4>
 

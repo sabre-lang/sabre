@@ -57,6 +57,9 @@ SABRE_MM_LOWER_NODE(Import, node, compiler, destination) {
 
     // we attempt loading the field from the module and store it
     compiler->emit<Glyph::LOAD_FIELD>(treg, destination, index);
-    compiler->store(pattern->name(), captures->extent(pattern), treg);
+
+    // if our value is leaked, we need to handle differently
+    if (leaked) compiler->emit<Glyph::STORE_CONTEXT>(vreg, treg);
+    else compiler->store(pattern->name(), captures->extent(pattern), treg);
   }
 }
