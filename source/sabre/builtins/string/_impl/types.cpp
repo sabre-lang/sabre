@@ -10,10 +10,11 @@
 
 /// Forward Definitions
 $_FWD(Sabre::Builtins, using TN = Type::New)
+$_FWD(Sabre::Builtins, using Self = Type::Structure)
 
 //  TYPEDEFS  //
 
-#define SABRE_XX_FIELDS_DEFINE(N, ...) $_FWD(Sabre::Builtins::Field, static Type::Entity N())
+#define SABRE_XX_FIELDS_DEFINE(N, ...) $_FWD(Sabre::Builtins::Field, static Type::Entity N(const Self *))
 #include "sabre/builtins/string/_defines/fields.def"
 
 #define SABRE_XX_STATICS_DEFINE(N, ...) $_FWD(Sabre::Builtins::Static, static Type::Entity N())
@@ -25,41 +26,49 @@ $::Shared::Pointer<Sabre::Type::Prototype> Sabre::Builtins::Wrapper<Sabre::Strin
   return m_typeclass([](const auto &) {});
 }
 
-Sabre::Type::Entity Sabre::Builtins::Field::size() { return TN::function(TN::number()); }
-Sabre::Type::Entity Sabre::Builtins::Field::bytes() { return TN::function(TN::number()); }
-Sabre::Type::Entity Sabre::Builtins::Field::empty() { return TN::function(TN::boolean()); }
-Sabre::Type::Entity Sabre::Builtins::Field::symbol() { return TN::function(TN::symbol()); }
-Sabre::Type::Entity Sabre::Builtins::Field::fmt() { return TN::variadic(TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::size(const Self *) { return TN::function(TN::number()); }
+Sabre::Type::Entity Sabre::Builtins::Field::bytes(const Self *) { return TN::function(TN::number()); }
+Sabre::Type::Entity Sabre::Builtins::Field::empty(const Self *) { return TN::function(TN::boolean()); }
+Sabre::Type::Entity Sabre::Builtins::Field::symbol(const Self *) { return TN::function(TN::symbol()); }
+Sabre::Type::Entity Sabre::Builtins::Field::fmt(const Self *) { return TN::variadic(TN::string()); }
 
-Sabre::Type::Entity Sabre::Builtins::Field::at() { return TN::function(TN::maybe(TN::string()), TN::number()); }
+Sabre::Type::Entity Sabre::Builtins::Field::at(const Self *) {
+  return TN::function(TN::maybe(TN::string()), TN::number());
+}
 
-Sabre::Type::Entity Sabre::Builtins::Field::slice() {
+Sabre::Type::Entity Sabre::Builtins::Field::slice(const Self *) {
   auto index = TN::optional(TN::number());
   return TN::function(TN::string(), index, index);
 }
 
-Sabre::Type::Entity Sabre::Builtins::Field::split() { return TN::function(TN::list(TN::string()), TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::split(const Self *) {
+  return TN::function(TN::list(TN::string()), TN::string());
+}
 
-Sabre::Type::Entity Sabre::Builtins::Field::compare() { return TN::function(TN::number(), TN::string()); }
-Sabre::Type::Entity Sabre::Builtins::Field::contains() {
+Sabre::Type::Entity Sabre::Builtins::Field::compare(const Self *) { return TN::function(TN::number(), TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::contains(const Self *) {
   return TN::function(TN::boolean(), TN::string(), TN::optional(TN::number()));
 }
 
-Sabre::Type::Entity Sabre::Builtins::Field::starts_with() { return ends_with(); }
-Sabre::Type::Entity Sabre::Builtins::Field::ends_with() { return TN::function(TN::boolean(), TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::starts_with(const Self *self) { return ends_with(self); }
+Sabre::Type::Entity Sabre::Builtins::Field::ends_with(const Self *) {
+  return TN::function(TN::boolean(), TN::string());
+}
 
-Sabre::Type::Entity Sabre::Builtins::Field::first_index_of() { return last_index_of(); }
-Sabre::Type::Entity Sabre::Builtins::Field::last_index_of() { return TN::function(TN::number(), TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::first_index_of(const Self *self) { return last_index_of(self); }
+Sabre::Type::Entity Sabre::Builtins::Field::last_index_of(const Self *) {
+  return TN::function(TN::number(), TN::string());
+}
 
-Sabre::Type::Entity Sabre::Builtins::Field::to_lower() { return TN::function(TN::string()); }
-Sabre::Type::Entity Sabre::Builtins::Field::to_upper() { return TN::function(TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::to_lower(const Self *) { return TN::function(TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::to_upper(const Self *) { return TN::function(TN::string()); }
 
-Sabre::Type::Entity Sabre::Builtins::Field::trim_both() { return TN::function(TN::string()); }
-Sabre::Type::Entity Sabre::Builtins::Field::trim_leading() { return TN::function(TN::string()); }
-Sabre::Type::Entity Sabre::Builtins::Field::trim_trailing() { return TN::function(TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::trim_both(const Self *) { return TN::function(TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::trim_leading(const Self *) { return TN::function(TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Field::trim_trailing(const Self *) { return TN::function(TN::string()); }
 
-Sabre::Type::Entity Sabre::Builtins::Field::pad_leading() { return pad_trailing(); }
-Sabre::Type::Entity Sabre::Builtins::Field::pad_trailing() {
+Sabre::Type::Entity Sabre::Builtins::Field::pad_leading(const Self *self) { return pad_trailing(self); }
+Sabre::Type::Entity Sabre::Builtins::Field::pad_trailing(const Self *) {
   return TN::function(TN::string(), TN::number(), TN::optional(TN::string()));
 }
 
@@ -109,7 +118,7 @@ void Sabre::Builtins::Wrapper<Sabre::String::Any>::m_typedefs(Type::World *globa
   prototype->operators() = Apply<String::Any>::decide;
 
 // define the fields for symbols
-#define SABRE_XX_FIELDS_DEFINE(N, ...) fields.emplace(#N, Field::N());
+#define SABRE_XX_FIELDS_DEFINE(N, ...) fields.emplace(#N, Field::N);
 #include "sabre/builtins/string/_defines/fields.def"
 
 // define the statics for symbols
