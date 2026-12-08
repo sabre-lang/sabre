@@ -45,12 +45,9 @@ SABRE_MM_FORMAT_STMT(Conditional, reader, ) {
   auto same_line = reader->check(Lexer::Kind::PUNC_LBRACE);
   if (!same_line) storage->append(header, storage->space().hard);
 
-  // prepare a callback to be used for statements
-  auto callback = [header](Reader *reader) { return m_statement(reader, header); };
-
   // and parse the incoming block as necessary now
-  auto *consequence = m_leading(reader, Callback(callback));
-  if (consequence == nullptr) return nullptr;
+  auto *consequence = m_leading(reader, [header](Reader *reader) { return m_statement(reader, header); });
+  if (consequence == nullptr) return nullptr; // double-check that the consequence was successful now
 
   // prepare the details for the "if" grouping now to be handled
   header = storage->group(header, storage->indent(consequence));
@@ -59,14 +56,17 @@ SABRE_MM_FORMAT_STMT(Conditional, reader, ) {
   if (!reader->match(Lexer::Kind::FLOW_ELSE)) return header;
 
   // ensure we append the necessary "else" details as well
-  storage->append(header, same_line ? storage->space().hard : storage->line().hard, storage->unicode("else"));
+  storage->append(header, same_line ? storage->space().hard : storage->line().hard);
+
+  // prepare the else header to be used now
+  auto *trailing = storage->group(storage->unicode("else"));
 
   // check for incoming blocks after the else instance
-  if (!reader->check(Lexer::Kind::PUNC_LBRACE)) storage->append(header, storage->space().hard);
+  if (!reader->check(Lexer::Kind::PUNC_LBRACE)) storage->append(trailing, storage->space().hard);
 
   // prepare the final statement to be appended now
-  auto *alternative = m_leading(reader, Callback(callback));
+  auto *alternative = m_leading(reader, [trailing](Reader *reader) { return m_statement(reader, trailing); });
 
   // and construct the resulting details now
-  return alternative ? storage->group(header, storage->indent(alternative)) : nullptr;
+  return alternative ? storage->group(header, trailing, storage->indent(alternative)) : nullptr;
 }
