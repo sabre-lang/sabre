@@ -30,6 +30,10 @@ Sabre::Type::Entity Sabre::Builtins::Static::set() {
   return TN::generic(signature, T); // and merge details together
 }
 
+Sabre::Type::Entity Sabre::Builtins::Static::has() { return TN::function(TN::boolean(), TN::any(), TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Static::drop() { return TN::function(TN::boolean(), TN::any(), TN::string()); }
+Sabre::Type::Entity Sabre::Builtins::Static::keys() { return TN::function(TN::list(TN::string()), TN::any()); }
+
 //  PRIVATE METHODS  //
 
 void Sabre::Builtins::Wrapper<Sabre::Object::Instance>::m_typedefs(Type::World *globals) {
