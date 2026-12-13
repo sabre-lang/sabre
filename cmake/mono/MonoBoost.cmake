@@ -1,7 +1,7 @@
 # --  MODULE PROPERTIES  -- #
 
 set_property(GLOBAL PROPERTY __MONO_BOOST_TARGET "boost")
-set_property(GLOBAL PROPERTY __MONO_BOOST_VERSION "1.91.0-1")
+set_property(GLOBAL PROPERTY __MONO_BOOST_VERSION "1.93.0")
 
 # --  PUBLIC METHODS  -- #
 

@@ -140,4 +140,4 @@ __sabre_vendors_declare(simdutf v9.5.0 REPO "simdutf/simdutf.git")
 __sabre_vendors_declare(spdlog v1.17.0 REPO "gabime/spdlog.git" TAG v1.x)
 
 # Also expose "boost" as a vendor
-__sabre_vendors_declare(boost 1.92.0 REPO "boostorg/boost.git.git" TAG 1.92.0)
+__sabre_vendors_declare(boost 1.93.0 REPO "boostorg/boost.git.git" TAG 1.93.0)
