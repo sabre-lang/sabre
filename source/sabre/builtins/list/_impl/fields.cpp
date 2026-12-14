@@ -321,8 +321,14 @@ Sabre::Value::Any Sabre::Builtins::Field::sort(Isolate *isolate, const Args &arg
   // attempt sorting based on the given callback
   try {
     std::ranges::sort(self.values(), [&](const Value::Any &left, const Value::Any &right) -> bool {
-      passthrough[0] = left, passthrough[1] = right;
+      // update the current arguments now
+      auto *args = passthrough.data();
+      args[0] = left, args[1] = right;
+
+      // get the result of our sorting callback now
       auto result = isolate->invoke(callback, passthrough);
+
+      // and handle our result as required
       return $_LIKELY(result.pointer().okay()) ? result.truthiness() : throw Stop();
     });
   }
