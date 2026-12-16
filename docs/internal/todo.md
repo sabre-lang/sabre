@@ -14,6 +14,14 @@ Here is a basic list of tasks that I would like to implement for Sabre. The imme
     - [x] `::defer` / Helper for inline `Operator.dispose`
     - [ ] `::block` / Alias for `::async(...).await()`
 
+### Bugs
+
+- [ ] Formatting fails when `class` declarations use `Self` identifiers
+- [ ] Formatting of `match` statements does not put a space before incoming blocks
+- [ ] The `Record[T]` utility does not currently allow assignment (eg: types are not equal)
+- [ ] Usage of `is` sometimes has invalid warnings for users. Example: `let a? = 0; a is Void;`
+- [ ] Boolean logic operators `||` and `&&` do not currently short-circuit values
+
 ### Backlog
 
 - [ ] Decorator command-line switch (eg: to disable/enable decorators based on a given profile, which could be used to enable profiling/logging dynamically)
