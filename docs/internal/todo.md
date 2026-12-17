@@ -16,7 +16,6 @@ Here is a basic list of tasks that I would like to implement for Sabre. The imme
 
 ### Bugs
 
-- [ ] Formatting fails when `class` declarations use `Self` identifiers
 - [ ] Formatting of `match` statements does not put a space before incoming blocks
 - [ ] The `Record[T]` utility does not currently allow assignment (eg: types are not equal)
 - [ ] Usage of `is` sometimes has invalid warnings for users. Example: `let a? = 0; a is Void;`
