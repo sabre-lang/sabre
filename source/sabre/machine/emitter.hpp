@@ -165,6 +165,7 @@ public:
   void unary(const Bytecode::Instruction *instruction);
   void binary(const Bytecode::Instruction *instruction);
   void negate(const Bytecode::Instruction *instruction);
+  void truthiness(const Bytecode::Instruction *instruction);
   void logical(const Bytecode::Instruction *instruction);
   void coalesce(const Bytecode::Instruction *instruction);
   void equality(const Bytecode::Instruction *instruction);

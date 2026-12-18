@@ -144,6 +144,7 @@ public:
     case STRING_CONCAT: $_FALLTHROUGH;
 
     case UNOP_NOT: $_FALLTHROUGH;
+    case UNOP_TOB: $_FALLTHROUGH;
     case BINOP_COAL: $_FALLTHROUGH;
 
     case TEST_EQ: $_FALLTHROUGH;

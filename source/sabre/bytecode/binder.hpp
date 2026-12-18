@@ -48,6 +48,9 @@ public:
 
   //  PUBLIC METHODS  //
 
+  /// @brief Gets the theoretical dummy label (typically initial return value).
+  inline constexpr Label dummy() const noexcept { return 0; }
+
   /// @brief The current top-most block.
   inline constexpr Block *head() const noexcept { return m_head; }
 

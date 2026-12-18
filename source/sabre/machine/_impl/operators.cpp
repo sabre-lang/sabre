@@ -350,6 +350,24 @@ void Sabre::Machine::Emitter::negate(const Bytecode::Instruction *unqualified) {
   m_compiler->bind(bail), move(dv, dx);
 }
 
+void Sabre::Machine::Emitter::truthiness(const Bytecode::Instruction *unqualified) {
+  // get the underlying instruction instruction to be used
+  auto *instruction = unqualified->cast<Bytecode::Glyph::UNOP_TPL>();
+
+  // get the underlying details to be used
+  auto dv = instruction->get<0>();
+  auto tv = instruction->get<1>();
+
+  // get the associated registers as well
+  auto dx = m_compiler->new_gp64();
+
+  // attempt getting the truthiness value
+  call(Glue::truthiness, dx, slot(tv));
+
+  // and move the resulting to "dv"
+  move(dv, dx);
+}
+
 void Sabre::Machine::Emitter::coalesce(const Bytecode::Instruction *unqualified) {
   // get the underlying instruction instruction to be used
   auto *instruction = unqualified->cast<Bytecode::Glyph::BINOP_TPL>();

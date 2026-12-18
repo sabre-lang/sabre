@@ -190,6 +190,7 @@ SABRE_XX_GLYPH_ITERATOR(ITER_NEXT, /** iter */ Register::Slot, /** value */ Regi
 
 SABRE_XX_GLYPH_UNARY(UNOP_TPL, /** dst */ Register::Slot, /** tx */ Register::Slot)
 SABRE_XX_GLYPH_UNARY(UNOP_NEG, /** dst */ Register::Slot, /** tx */ Register::Slot)
+SABRE_XX_GLYPH_UNARY(UNOP_TOB, /** dst */ Register::Slot, /** tx */ Register::Slot)
 #define SABRE_XX_TOKEN_UNARY(N, ...) SABRE_XX_GLYPH_UNARY(UNOP_##N, Register::Slot, Register::Slot)
 #include "sabre/lexer/_defines/tokens.def"
 

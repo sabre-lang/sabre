@@ -38,6 +38,7 @@ Todo...
 - Fixed: The `||` and `&&` bytecode methods have now been swapped to their correct handlers.
 - Fixed: Destructured imports can now be safely used as leaked values. Previously this would cause a compilation panic.
 - Moved: Removed internal `Object::guard` checks for property getters/setters. These plan to be handled in user-space.
+- Fixed: Boolean logic operators `||` and `&&` now have correct short-circuiting compilation.
 
 <h4>Crate / sabre:env</h4>
 

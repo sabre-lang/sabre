@@ -19,6 +19,66 @@ Test.suite("Traits", fn {
     Test.case("Equality '!True == False'", fn => Assert.equals(!True, False));
     Test.case("Equality '!False == True'", fn => Assert.equals(!False, True));
     Test.case("Equality 'True != False'", fn => Assert.differs(True, False));
+
+    Test.case("Operator '||'", fn {
+        // alias some values
+        let truthy = True;
+        let falsey = False;
+
+        // check raw conditions
+        Assert.falsey(False || False);
+        Assert.truthy(True || False);
+        Assert.truthy(False || True);
+        Assert.truthy(True || True);
+
+        // check flow conditions before
+        Assert.falsey(False || falsey);
+        Assert.truthy(True || falsey);
+        Assert.truthy(False || truthy);
+        Assert.truthy(True || truthy);
+
+        // check flow conditions after
+        Assert.falsey(falsey || False);
+        Assert.truthy(truthy || False);
+        Assert.truthy(falsey || True);
+        Assert.truthy(truthy || True);
+
+        // check flow conditions together
+        Assert.falsey(falsey || falsey);
+        Assert.truthy(truthy || falsey);
+        Assert.truthy(falsey || truthy);
+        Assert.truthy(truthy || truthy);
+    });
+
+    Test.case("Operator '&&'", fn {
+        // alias some values
+        let truthy = True;
+        let falsey = False;
+
+        // check raw conditions
+        Assert.falsey(False && False);
+        Assert.falsey(True && False);
+        Assert.falsey(False && True);
+        Assert.truthy(True && True);
+
+        // check flow conditions before
+        Assert.falsey(False && falsey);
+        Assert.falsey(True && falsey);
+        Assert.falsey(False && truthy);
+        Assert.truthy(True && truthy);
+
+        // check flow conditions after
+        Assert.falsey(falsey && False);
+        Assert.falsey(truthy && False);
+        Assert.falsey(falsey && True);
+        Assert.truthy(truthy && True);
+
+        // check flow conditions together
+        Assert.falsey(falsey && falsey);
+        Assert.falsey(truthy && falsey);
+        Assert.falsey(falsey && truthy);
+        Assert.truthy(truthy && truthy);
+    });
 });
 
 Test.suite("Statics", fn {

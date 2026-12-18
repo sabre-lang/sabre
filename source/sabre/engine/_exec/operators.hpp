@@ -95,6 +95,13 @@ SABRE_MM_ENGINE_EXECUTE(UNOP_NOT, isolate, frame, unqualified) {
   $_MUSTTAIL return tailcall(isolate, frame, unqualified);
 }
 
+SABRE_MM_ENGINE_EXECUTE(UNOP_TOB, isolate, frame, unqualified) {
+  auto *instruction = unqualified->cast<Glyph::UNOP_TOB>();
+  auto truthiness = frame->load(instruction->get<1>()).truthiness();
+  frame->store(instruction->get<0>(), Value::Boolean(truthiness));
+  $_MUSTTAIL return tailcall(isolate, frame, unqualified);
+}
+
 SABRE_MM_ENGINE_EXECUTE(UNOP_NEG, isolate, frame, unqualified) {
   auto *instruction = unqualified->cast<Glyph::UNOP_NEG>();
   auto operand = frame->load(instruction->get<1>()); // prepare the operand value now

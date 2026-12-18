@@ -6,6 +6,7 @@
 SABRE_MM_MACHINE_EMIT(UNOP_NOT, builder, instruction) { __ee__ unary(instruction); }
 SABRE_MM_MACHINE_EMIT(UNOP_INV, builder, instruction) { __ee__ unary(instruction); }
 SABRE_MM_MACHINE_EMIT(UNOP_NEG, builder, instruction) { __ee__ negate(instruction); }
+SABRE_MM_MACHINE_EMIT(UNOP_TOB, builder, instruction) { __ee__ truthiness(instruction); }
 SABRE_MM_MACHINE_EMIT(UNOP_INC, , ) { $_ABORT("Unimplemented 'Machine.lower(Operator::Kind::UNOP_INC)'"); }
 SABRE_MM_MACHINE_EMIT(UNOP_DEC, , ) { $_ABORT("Unimplemented 'Machine.lower(Operator::Kind::UNOP_DEC)'"); }
 

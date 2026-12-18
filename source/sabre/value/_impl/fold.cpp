@@ -76,9 +76,16 @@ Sabre::Value::Any Sabre::Value::Fold(Operator::Kind kind, const Value::Any &left
 
   // handle baseline opcodes as given
   switch (kind) {
+  // baseline equality checks for values
   case Operator::Kind::EQ: return Value::Boolean(left == right);
   case Operator::Kind::NE: return Value::Boolean(left != right);
-  default: break; // otherwise we check for valid numerics to compare
+
+  // check against potential boolean logic
+  case Operator::Kind::LOR: return Value::Boolean(left.truthiness() || right.truthiness());
+  case Operator::Kind::LAND: return Value::Boolean(left.truthiness() && right.truthiness());
+
+  // otherwise we check for valid numerics to compare
+  default: break;
   }
 
   // handle if both items given are numerics
