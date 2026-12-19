@@ -63,6 +63,7 @@ public:
 
   //  PUBLIC METHODS  //
 
+  inline constexpr bool empty() const noexcept { return m_queries.empty(); }
   inline constexpr const Expression *value() const noexcept { return m_value; }
   inline constexpr const std::vector<Query *> queries() const noexcept { return m_queries; }
 };

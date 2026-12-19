@@ -10,9 +10,6 @@ $_FWD(Sabre::Type::Dispatch, Control query(Analyzer *, const Syntax::Query *, Ma
 //  PUBLIC METHODS  //
 
 Sabre::Type::Control Sabre::Type::Dispatch::query(Analyzer *analyzer, const Syntax::Query *node, Match &match) {
-  // prepare a baseline flow to be used
-  auto flow = $::Unique::New<Flow::Passable>();
-
   // iterate over our guards for the query given
   for (const auto *guard : node->guards()) {
     // validate the incoming guard now for the branching type
@@ -49,8 +46,11 @@ SABRE_MM_CHECK_NODE(Query, , analyzer) { return analyzer->passable(); }
 SABRE_MM_CHECK_NODE(Fallback, , analyzer) { return analyzer->passable(Type::New::any()); }
 
 SABRE_MM_CHECK_NODE(Match, node, analyzer) {
+  // prepare our match state to be checked against
+  Type::Match match = {.result = analyzer->unreachable()};
+
   // validate the incoming value to be switched over
-  Type::Match match = {.result = analyzer->check(node->value())};
+  match.result.type = analyzer->check(node->value()).type;
 
   // prepare the branch constructor to be used
   auto branch = [&](const Syntax::Query *node) { return Type::Dispatch::query(analyzer, node, match); };
@@ -62,7 +62,7 @@ SABRE_MM_CHECK_NODE(Match, node, analyzer) {
   }
 
   // if no fallback has been seen, declare a warning and bind a passable flow
-  if (!match.fallback) match.result.flow = $::Unique::New<Flow::Passable>();
+  if (!match.fallback || node->empty()) match.result.flow = $::Unique::New<Flow::Passable>();
 
   // return based on the flow of each of the queries given
   return std::move(match.result);

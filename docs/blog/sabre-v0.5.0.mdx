@@ -40,6 +40,7 @@ Todo...
 - Fixed: Destructured imports can now be safely used as leaked values. Previously this would cause a compilation panic.
 - Moved: Removed internal `Object::guard` checks for property getters/setters. These plan to be handled in user-space.
 - Fixed: Boolean logic operators `||` and `&&` now have correct short-circuiting compilation.
+- Fixed: If a fallback query `*` is specified for a `match` statement, the control flow can be considered exhausted.
 
 <h4>Crate / sabre:env</h4>
 
