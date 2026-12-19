@@ -48,14 +48,17 @@ SABRE_MM_FORMAT_STMT(Query, reader, ) {
   auto *guards = m_delimited(reader, {std::move(m_declaration<Syntax::Fallback>), Lexer::Kind::PUNC_COLON});
   if (guards == nullptr || !reader->match(Lexer::Kind::PUNC_COLON)) return nullptr;
 
+  // prepare the callback to be used
+  auto callback = [](Reader *reader) { return m_statement(reader, Syntax::Unterminated()); };
+
   // after the guards, we want to attempt finding a suitable statement to be bound
-  auto *statement = m_statement(reader, Syntax::Unterminated());
+  auto *statement = m_leading(reader, Callback(callback));
   if (statement == nullptr) return nullptr;
 
   // prepare the storage instance to be used
   auto *storage = reader->storage();
 
   // return the resulting instance to be used now
-  statement = storage->indent(storage->space().soft, statement);
+  statement = storage->indent(storage->space().hard, statement);
   return storage->group(guards, storage->colon(), statement);
 }
