@@ -41,6 +41,7 @@ Todo...
 - Moved: Removed internal `Object::guard` checks for property getters/setters. These plan to be handled in user-space.
 - Fixed: Boolean logic operators `||` and `&&` now have correct short-circuiting compilation.
 - Fixed: If a fallback query `*` is specified for a `match` statement, the control flow can be considered exhausted.
+- Fixed: Now `is` and `as` casts work for target `Union` types. Previously a `Maybe[Number]` value would fail `is Void` or `is Number` checks.
 
 <h4>Crate / sabre:env</h4>
 

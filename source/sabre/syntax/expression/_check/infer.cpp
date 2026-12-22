@@ -20,17 +20,20 @@ SABRE_MM_CHECK_NODE(Infer, node, analyzer) {
   auto guard = analyzer->check(node->guard()).type;
 
   // prepare the output typing to allow valid results
+  auto negate = node->negate();
   auto result = Type::New::boolean();
-  auto expecting = !node->negate();
+  auto code = negate ? 3000363 : 3000362;
 
   // stop whenever the value is a bad typing
   if (value->is<Type::Poison>()) return analyzer->passable(result);
 
   // guards that are "Any" should be noted as being redundant
-  if (guard->is<Type::Any>()) analyzer->report(3000361, expecting ? "succeed" : "fail");
+  if (guard->is<Type::Any>()) analyzer->report(3000361, negate ? "fail" : "succeed");
 
   // otherwise check if the guard will always fail now
-  else if (guard->unify(value) != expecting) analyzer->report(expecting ? 3000362 : 3000363, *value, *guard, "fail");
+  else if (analyzer->guard(value, guard) == negate) analyzer->report(code, *value, *guard, "fail");
+
+  /// TODO: update our context with our deductions if possible
 
   // should be a suitably valid type-cast to conclude
   return analyzer->passable(result);

@@ -17,7 +17,6 @@ Here is a basic list of tasks that I would like to implement for Sabre. The imme
 ### Bugs
 
 - [ ] The `Record[T]` utility does not currently allow assignment (eg: types are not equal)
-- [ ] Usage of `is` sometimes has invalid warnings for users. Example: `let a? = 0; a is Void;`
 - [ ] There is an elusive garbage collection segfault due to a dangling reference somewhere
 
 ### Backlog

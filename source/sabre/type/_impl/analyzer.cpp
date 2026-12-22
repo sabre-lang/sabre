@@ -155,6 +155,26 @@ Sabre::Type::Deduction Sabre::Type::Analyzer::unreachable(Flow::Degree degree, F
   return Deduction(New::never(), $::Unique::New<Flow::Unreachable>(degree, effect));
 }
 
+bool Sabre::Type::Analyzer::guard(const Erased &target, const Erased &expect) const {
+  // if we do not have a union type, do a basic check of unification
+  if (!target->is<Union>()) return expect->unify(target);
+
+  // get the union based type to be handled
+  const auto &elements = target->as<Union>()->elements();
+
+  // if the elements are empty, always return a success
+  if (elements.empty()) return true;
+
+  // otherwise we need to check against union values
+  for (const auto &type : elements) {
+    // if found then return as such
+    if (expect->unify(type)) return true;
+  }
+
+  // otherwise we failed to match
+  return false;
+}
+
 Sabre::Type::Deduction Sabre::Type::Analyzer::check(const Syntax::Node *node, const Erased &fallback) {
   // stop early if the underlying node is invalid
   if ($_UNLIKELY(node == nullptr)) return fallback;

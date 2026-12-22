@@ -146,6 +146,13 @@ public:
   Deduction unreachable(Flow::Degree degree, Flow::Effect effect = Flow::Effect::NONE) const;
 
   /**
+   * @brief Helper for guarding types.
+   * @param target                    Target type.
+   * @param expect                    Guard type.
+   */
+  bool guard(const Erased &type, const Erased &expect) const;
+
+  /**
    * @brief Handles checking individual nodes.
    * @param node                      Node to check.
    * @param fallback                  Fallback type.

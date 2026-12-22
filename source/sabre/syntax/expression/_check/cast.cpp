@@ -25,8 +25,11 @@ SABRE_MM_CHECK_NODE(Cast, node, analyzer) {
   // guards that are declared as any can be immediately ignored
   if (guard->is<Type::Any>()) return analyzer->passable(guard);
 
-  if (value->is<Type::Any>()) analyzer->report(3000360); // ensure convertible now
-  else if (!guard->unify(value)) return analyzer->report(3000352, *value, *guard);
+  // show a warning if we are given "Any" as our cast
+  if (value->is<Type::Any>()) analyzer->report(3000360);
+
+  // otherwise fail if the validation fails
+  else if (!analyzer->guard(value, guard)) return analyzer->report(3000352, *value, *guard);
 
   // declare as suitably convertible now
   return analyzer->passable(guard);
