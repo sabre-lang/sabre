@@ -208,6 +208,7 @@ struct New : public $::Ensure::Static {
 
   template <> $::Shared::Pointer<Callable> cast(const Erased &type, bool strict);
   template <> $::Shared::Pointer<Prototype> cast(const Erased &type, bool strict);
+  template <> $::Shared::Pointer<Structure> cast(const Erased &type, bool strict);
 };
 
 } // namespace Sabre::Type

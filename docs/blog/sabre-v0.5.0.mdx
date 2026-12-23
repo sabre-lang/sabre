@@ -42,6 +42,7 @@ Todo...
 - Fixed: Boolean logic operators `||` and `&&` now have correct short-circuiting compilation.
 - Fixed: If a fallback query `*` is specified for a `match` statement, the control flow can be considered exhausted.
 - Fixed: Now `is` and `as` casts work for target `Union` types. Previously a `Maybe[Number]` value would fail `is Void` or `is Number` checks.
+- Fixed: The `Record` and `Object` types now have property types with correct unification implemented.
 
 <h4>Crate / sabre:env</h4>
 

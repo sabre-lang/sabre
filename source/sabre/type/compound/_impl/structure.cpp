@@ -28,8 +28,19 @@ bool Sabre::Type::Structure::m_unify(const Erased &candidate, Constraints *const
   // check basic shape is actually valid firstly (we expect only custom shapes)
   if (candidate->shape() < Shape::Lookup<Object::Instance>()) return false;
 
-  /// TODO: finally we should be checking against every member value
-  return m_fallback->is<Any>();
+  // convert the candidate into a set of fields to compare against
+  auto structure = New::cast<Structure>(candidate, false);
+
+  // guard against no incoming structure (unlikely)
+  if ($_UNLIKELY(structure == nullptr)) return false;
+
+  // check all the candidate fields are valid now
+  for (const auto &[_, entity] : structure->m_fields.view(structure.get(), constraints)) {
+    if (!m_fallback->unify(entity.value(), constraints)) return false;
+  }
+
+  // otherwise check against the candidate fallback if possible
+  return structure->m_fallback ? m_fallback->unify(structure->m_fallback, constraints) : true;
 }
 
 void Sabre::Type::Structure::m_print(std::ostream &os, const Structure &self) {

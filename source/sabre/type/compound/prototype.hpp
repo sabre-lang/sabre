@@ -67,6 +67,9 @@ public:
   inline constexpr $::Map::Dict<Entity> &statics() noexcept { return m_statics; }
   inline constexpr const $::Map::Dict<Entity> &statics() const noexcept { return m_statics; }
 
+  /// @brief The underlying interface typing.
+  inline constexpr const $::Shared::Pointer<Structure> &interface() const noexcept { return m_structure; }
+
   /// @brief The available class operators.
   inline constexpr Apply &operators() noexcept { return m_structure->operators(); }
   inline constexpr const Apply &operators() const noexcept { return m_structure->operators(); }

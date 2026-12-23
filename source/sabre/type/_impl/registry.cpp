@@ -273,3 +273,20 @@ Sabre::Type::New::cast<Sabre::Type::Prototype>(const Erased &type, bool strict) 
   // finally attempt finding a valid prototype instance
   return type->is<Prototype>() ? type->as<Prototype>() : nullptr;
 }
+
+template <>
+$::Shared::Pointer<Sabre::Type::Structure>
+Sabre::Type::New::cast<Sabre::Type::Structure>(const Erased &type, bool strict) {
+  // only check for instances/prototypes when not in strict checking mode
+  if (!strict) {
+    if (type->is<Prototype>()) return type->as<Prototype>()->interface();
+    if (type->is<Instance>()) return type->as<Instance>()->prototype()->interface();
+  }
+
+  // should be able to resolve simply here
+  if (type->is<Generic>()) return cast<Structure>(type->as<Generic>()->target(), strict);
+  if (type->is<Transform>()) return cast<Structure>(type->as<Transform>()->reduce(), strict);
+
+  // finally attempt finding a valid prototype instance
+  return type->is<Structure>() ? type->as<Structure>() : nullptr;
+}
