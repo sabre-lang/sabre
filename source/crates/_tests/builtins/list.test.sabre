@@ -93,6 +93,31 @@ Test.suite("Methods", fn {
         Assert.equals(values.filter(any).size(), values.size());
     });
 
+    Test.case("List.join 'String'", fn {
+        // prepare a delimiter and set of values
+        let delimiter = " ";
+        let merged = "aa bb cc dd ee";
+        let parts = merged.split(delimiter);
+
+        // split our incoming parts and compare
+        Assert.equals(parts.join(delimiter), merged);
+    });
+
+    Test.case("List.sort 'Function'", fn {
+        // prepare a mixed and sorted set to compare
+        let mixed = [10, 50, 20, 40, 30];
+        let grow = [10, 20, 30, 40, 50];
+        let shrink = [50, 40, 30, 20, 10];
+
+        // attempt sorting upwards then compare
+        mixed.sort(fn (a, b) => a < b);
+        for (nn, ii in mixed) Assert.equals(nn, grow.get(ii));
+
+        // attempt sorting downwards then compare
+        mixed.sort(fn (a, b) => b < a);
+        for (nn, ii in mixed) Assert.equals(nn, shrink.get(ii));
+    });
+
     Test.case("List.fold 'Any, Function'", fn {
         let values = [10, 20, 30];
         let sum = values.fold(0, fn (aa, nn) => aa + nn);

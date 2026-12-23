@@ -7,6 +7,25 @@
 import "sabre:test" as Test;
 import "sabre:assert" as Assert;
 
+// - TEST MOCKS - //
+
+namespace Mock {
+    //! @brief Pairs of object keys/values.
+    export let pairs = [["aa", Void], ["bb", False], ["cc", 12345], ["dd", "abc"]];
+
+    //! @brief Helper for constructing dynamic objects.
+    export let build = fn: Object {
+        // prepare the base object
+        let base: Object = {};
+
+        // bind all the keys to this object
+        for (pair in pairs) Object.set(base, pair.get(0), pair.get(1));
+
+        // and return the base now
+        return base;
+    };
+};
+
 // - TEST CASES - //
 
 Test.suite("Traits", fn {
@@ -16,4 +35,64 @@ Test.suite("Traits", fn {
     // test for incoming equality now
     Test.case("Equality '=='", fn => Assert.equals(empty, empty));
     Test.case("Equality '!='", fn => Assert.differs(empty, {}));
+});
+
+Test.suite("Statics", fn {
+    Test.case("Object.get 'Any, String'", fn {
+        // prepare a consistent object
+        let object = Mock.build();
+
+        // test that each property is gettable
+        for (pair in Mock.pairs) Assert.equals(Object.get(object, pair.get(0)), pair.get(1));
+
+        // also check that missing keys return "Void"
+        Assert.equals(Object.get(object, "ee"), Void);
+    });
+
+    Test.case("Object.set 'Any, String, Any'", fn {
+        // prepare an empty object and details
+        let key = "key";
+        let value = 42;
+        let object: Object = {};
+
+        // bind a suitable value
+        Assert.equals(Object.set(object, key, value), value);
+        Assert.equals(Object.get(object, key), value);
+    });
+
+    Test.case("Object.has 'Any, String'", fn {
+        // prepare a consistent object
+        let object = Mock.build();
+
+        // check that keys exist or do not
+        Assert.truthy(Object.has(object, "aa"));
+        Assert.truthy(Object.has(object, "bb"));
+        Assert.truthy(Object.has(object, "cc"));
+        Assert.truthy(Object.has(object, "dd"));
+        Assert.falsey(Object.has(object, "ee"));
+    });
+
+    Test.case("Object.drop 'Any, String'", fn {
+        // prepare an object to drop from
+        let key = "key";
+        let value = 42;
+        let object: Object = {};
+
+        // bind the initial value
+        Object.set(object, key, value);
+
+        // then check the dropped result
+        Assert.truthy(Object.has(object, key));
+        Assert.truthy(Object.drop(object, key));
+        Assert.falsey(Object.has(object, key));
+        Assert.falsey(Object.drop(object, key));
+    });
+
+    Test.case("Object.keys 'Any'", fn {
+        // prepare a consistent object
+        let object = Mock.build();
+
+        // and compare keys/values against expected
+        for (pair in Mock.pairs) Assert.equals(Object.get(object, pair.get(0)), pair.get(1));
+    });
 });

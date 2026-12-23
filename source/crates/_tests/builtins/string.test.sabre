@@ -76,6 +76,24 @@ Test.suite("Methods", fn {
         Assert.equals(Mock.phrase.slice(0), Mock.phrase);
     });
 
+    Test.case("String.split 'String'", fn {
+        // prepare a delimiter to be used
+        let delimiter = " ";
+
+        // prepare a list that could be split into parts
+        let parts = ["aa", "bb", "cc", "dd", "ee"];
+
+        // join these together to be splittable
+        let merged = parts.join(delimiter);
+        let split = merged.split(delimiter);
+
+        // check that our parts are the same now
+        Assert.equals(split.size(), parts.size());
+
+        // and iterate over the keys to compare
+        for (vv, ii in parts) Assert.equals(split.get(ii), vv);
+    });
+
     Test.case("String.compare 'String'", fn {
         Assert.equals("".compare(""), 0);
         Assert.truthy("".compare("a") < 0);
@@ -200,6 +218,22 @@ Test.suite("Methods", fn {
         Assert.equals("foo".pad_trailing(5, "ab"), "fooab");
         Assert.equals("foo".pad_trailing(6, "ab"), "fooaba");
         Assert.equals("foo".pad_trailing(7, "ab"), "fooabab");
+    });
+
+    Test.case("String.last_index_of 'String'", fn {
+        Assert.equals("".last_index_of(""), -1);
+        Assert.equals("".last_index_of("a"), -1);
+        Assert.equals("abc".last_index_of("b"), 1);
+        Assert.equals("aba".last_index_of("a"), 2);
+        Assert.equals("abc".last_index_of("d"), -1);
+    });
+
+    Test.case("String.first_index_of 'String'", fn {
+        Assert.equals("".first_index_of(""), -1);
+        Assert.equals("".first_index_of("a"), -1);
+        Assert.equals("abc".first_index_of("b"), 1);
+        Assert.equals("aba".first_index_of("a"), 0);
+        Assert.equals("abc".first_index_of("d"), -1);
     });
 
     Test.case("String.fmt '...Any'", fn {

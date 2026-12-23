@@ -53,6 +53,21 @@ Test.suite("Methods", fn {
         Assert.equals(Buffer.from(Mock.bytes).front(), 0);
     });
 
+    Test.case("Buffer.get 'Number'", fn {
+        Assert.panics(fn => Mock.none.get(0));
+        Assert.equals(Mock.ones.get(0), 1);
+        Assert.equals(Mock.ones.get(3), 1);
+        Assert.panics(fn => Mock.ones.get(42));
+    });
+
+    Test.case("Buffer.set 'Number, Any'", fn {
+        let other = 20;
+        let temp = Buffer.from(Mock.bytes);
+
+        Assert.equals(temp.set(0, other), other);
+        Assert.equals(temp.get(0), other);
+    });
+
     Test.case("Buffer.map 'Function'", fn {
         let double = fn (nn) => nn * 2;
         let inputs = [10, 20, 30, 40, 50];

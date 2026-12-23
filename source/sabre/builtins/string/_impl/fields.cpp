@@ -179,7 +179,8 @@ Sabre::Value::Any Sabre::Builtins::Field::first_index_of(Isolate *isolate, const
   auto index = self.view().find_first_of(needle.view());
 
   // return a suitable result now
-  return Number::Tagged(index == $::String::Term ? -1 : index);
+  if (index == $::String::Term) return Number::Tagged(-1);
+  else return Number::Tagged(index); // cast to numeric
 }
 
 Sabre::Value::Any Sabre::Builtins::Field::last_index_of(Isolate *isolate, const Args &args) {
@@ -196,7 +197,8 @@ Sabre::Value::Any Sabre::Builtins::Field::last_index_of(Isolate *isolate, const 
   auto index = self.view().find_last_of(needle.view());
 
   // return a suitable result now
-  return Number::Tagged(index == $::String::Term ? -1 : index);
+  if (index == $::String::Term) return Number::Tagged(-1);
+  else return Number::Tagged(index); // cast to numeric
 }
 
 Sabre::Value::Any Sabre::Builtins::Field::to_upper(Isolate *isolate, const Args &args) {

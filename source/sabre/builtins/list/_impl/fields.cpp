@@ -198,7 +198,9 @@ Sabre::Value::Any Sabre::Builtins::Field::drop(Isolate *isolate, const Args &arg
   auto dropped = self.get(index);
   auto &values = self.values();
   values.erase(values.begin() + index);
-  return dropped; // return the value
+
+  // return the value that was dropped
+  return dropped;
 }
 
 Sabre::Value::Any Sabre::Builtins::Field::erase(Isolate *isolate, const Args &args) {
