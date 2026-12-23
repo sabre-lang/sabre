@@ -10,6 +10,9 @@ Sabre::Type::Erased Sabre::Type::Structure::m_infer(Constraints *constraints) co
   // infer all the constraints to be bound
   for (const auto &[ii, c] : $::Ranges::Each(m_constraints)) inferred->m_constraints[ii] = c->infer(constraints);
 
+  // update the fallback type if inferred here
+  if (inferred->m_fallback) inferred->m_fallback = inferred->m_fallback->infer(constraints);
+
   // and return the resulting inferred instance now
   return inferred;
 }

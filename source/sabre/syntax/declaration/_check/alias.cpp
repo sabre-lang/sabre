@@ -32,16 +32,22 @@ SABRE_MM_CHECK_NODE(Alias, node, analyzer) {
   // get the current generics to be used now
   auto constraints = analyzer->check(node->generics());
 
-  auto hint = analyzer->check(node->hint()).type; // resolve the typing now
-  if (hint->is<Type::Structure>()) hint->as<Type::Structure>()->name() = name;
+  // resolve the typing to be saved
+  auto result = analyzer->check(node->hint()).type;
 
   // update the entity to contain this hint now
-  transform->target() = Type::New::generic(hint, constraints);
+  transform->target() = Type::New::generic(result->infer(), constraints);
+
+  // prepare a special helper for users to see when hovering an alias directly
+  auto direct = transform->infer();
+
+  // update the name of the aliased type if possible
+  if (auto hint = Type::New::cast<Type::Structure>(transform)) hint->name() = name;
 
   // otherwise update the exported flag if necessary
   auto exported = node->modifiers().test(Variable::Flag::EXPORT);
   if (exported) entity->modifiers().set(Variable::Flag::EXPORT);
 
-  // return a passable result now
-  return analyzer->passable(transform);
+  // return a passable result now, we make sure to clone the base hint
+  return analyzer->passable(direct);
 }

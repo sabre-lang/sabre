@@ -8,7 +8,7 @@ SABRE_MM_FORMAT_PREFIX(Record, reader) {
   if (!reader->match(Lexer::Kind::PUNC_LBRACE)) return nullptr;
 
   // attempt eating the incoming collection now
-  auto callback = [](Reader *reader) -> Piece * { return m_variable(reader, false); };
+  auto callback = [](Reader *reader) -> Piece * { return m_variable(reader, true); };
   auto *properties = m_delimited(reader, {std::move(callback), Lexer::Kind::PUNC_RBRACE});
   if (properties == nullptr || !reader->match(Lexer::Kind::PUNC_RBRACE)) return nullptr;
 
