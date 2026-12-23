@@ -21,6 +21,7 @@ Here is a basic list of tasks that I would like to implement for Sabre. The imme
 
 ### Backlog
 
+- [ ] Revise the type-system to handle literal types similar to TypeScript. This should be done with derivations that extend `Type::Instance` but contain a fixed value.
 - [ ] Decorator command-line switch (eg: to disable/enable decorators based on a given profile, which could be used to enable profiling/logging dynamically)
 - [ ] Simplify continuation-passing style for execution policies in loops. Might need to start with functional methods to handle looped `Future` values
 - [ ] Need to investigate a way to both streamline function/machine frame-stack generation so that construction is fast, similar for both and in a small memory footprint as well
