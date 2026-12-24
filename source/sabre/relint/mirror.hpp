@@ -36,6 +36,9 @@ template <class... Ts> struct Overloads : Ts... {
 class Mirror {
   //  PROPERTIES  //
 
+  /// @brief The scoping depth.
+  int64_t m_depth = 0;
+
   /// @brief The associated parent node.
   const Mirror *m_parent = nullptr;
 
@@ -77,6 +80,9 @@ public:
 
   /// @brief Gets the comments for a mirror.
   inline constexpr Comments comments() const noexcept { return Comments(this); }
+
+  /// @brief Scope depth of the current mirror.
+  inline constexpr int64_t depth() const noexcept { return m_depth; }
 
   /// @brief Gets the associated range/bounds values.
   inline constexpr XLSP::Range range() const noexcept { return m_origin->trivia()->range(); }

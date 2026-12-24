@@ -94,3 +94,17 @@ $::String::Buffer Sabre::Server::Style::hover(const $::Notate::Block &block) {
   // return the resulting hover string
   return oss.str();
 }
+
+std::vector<Sabre::Server::Completion>
+Sabre::Server::Style::completes(const Relint::Mirror *mirror, const Relint::Exports *) {
+  // prepare the outgoing set of completion items
+  auto items = std::vector<Completion>();
+
+  // ignore if the incoming mirror is missing
+  if ($_UNLIKELY(mirror == nullptr)) return items;
+
+  /// TODO: handle resolving identifier completions
+
+  // return the found completion items
+  return items;
+}

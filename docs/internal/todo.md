@@ -6,6 +6,9 @@ Here is a basic list of tasks that I would like to implement for Sabre. The imme
 - [ ] Allow searching through [builtins](../builtins/index.mdx) and [crates](../crates/index.mdx) documentation sections since currently not available
 - [ ] Add `engine` compatibility check from `_crate.jsonc` manifest file. This will ensure correct compatibility between a project and Sabre
 - [ ] Implement the completion handler for the language server so that users can see what variables/fields are available
+    - [ ] Update `Relint::Analyzer` to bind scoping depth to each available mirror instance
+    - [ ] Update `Relint::Exports` to record scoped declarations for types and variables
+    - [ ] Resolve completions based on current scoping depth and available typing context
 - [ ] Better formatter support needs to be implemented through more rigorous testing to find more corner cases that could occur in user-code
 - [ ] Alias internal method calls into bytecode. This would help reduce field lookups, global lookups and improve performance of builtin values
 - [x] It would be good for completeness to implement the following execution policies:

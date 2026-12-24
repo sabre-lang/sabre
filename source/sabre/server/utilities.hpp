@@ -48,6 +48,16 @@ public:
 
   /**
    * @brief Gets a syntax-node at a location.
+   * @param exports                   Exports view.
+   * @param position                  Position value.
+   * @param filter                    Optional filter.
+   */
+  const Relint::Mirror *syntax_node_at(
+      const Relint::Exports *exports, const XLSP::Position &position, Relint::Filter &&filter = nullptr
+  ) const;
+
+  /**
+   * @brief Gets a syntax-node at a location.
    * @param resource                  Resource value.
    * @param position                  Position value.
    */
@@ -55,6 +65,17 @@ public:
   inline constexpr const Relint::Mirror *
   syntax_node_at(const $::URI::View &resource, const XLSP::Position &position) const {
     return syntax_node_at(resource, position, [](const Syntax::Node *node) { return node->is<Ts...>(); });
+  }
+
+  /**
+   * @brief Gets a syntax-node at a location.
+   * @param exports                   Exports view.
+   * @param position                  Position value.
+   */
+  template <std::derived_from<Syntax::Node>... Ts>
+  inline constexpr const Relint::Mirror *
+  syntax_node_at(const Relint::Exports *exports, const XLSP::Position &position) const {
+    return syntax_node_at(exports, position, [](const Syntax::Node *node) { return node->is<Ts...>(); });
   }
 
   /**

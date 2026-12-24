@@ -82,6 +82,7 @@ void Sabre::Relint::Analyzer::m_finalize(Mirror *mirror) {
   // ignore if we do not have a declaration node
   if (!origin->is<Syntax::Declaration>()) return;
 
+  /// TODO: bind declarations to a numeric scoping
   /// TODO: use the traits to get bind documentation comments
   $_PP_IGN(trivia);
 }

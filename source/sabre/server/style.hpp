@@ -23,6 +23,13 @@ $::String::Buffer hover(const $::String::View &content);
 $::String::Buffer hover(const $::Notate::Segments &segments);
 $::String::Buffer hover(const std::vector<$::String::Buffer> &segments);
 
+/**
+ * @brief Gets the completions for a node.
+ * @param mirror                Syntax mirror.
+ * @param exports               Optional exports.
+ */
+std::vector<Completion> completes(const Relint::Mirror *mirror, const Relint::Exports *exports = nullptr);
+
 } // namespace Sabre::Server::Style
 
 #endif

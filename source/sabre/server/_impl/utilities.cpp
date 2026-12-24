@@ -34,8 +34,13 @@ const Sabre::Relint::Exports *Sabre::Server::Utilities::syntax_view_at(const $::
 const Sabre::Relint::Mirror *Sabre::Server::Utilities::syntax_node_at(
     const $::URI::View &resource, const XLSP::Position &position, Relint::Filter &&filter
 ) const {
-  auto *mirrors = syntax_view_at(resource);
-  if (mirrors == nullptr) return nullptr;
+  return syntax_node_at(syntax_view_at(resource), position, std::move(filter));
+}
+
+const Sabre::Relint::Mirror *Sabre::Server::Utilities::syntax_node_at(
+    const Relint::Exports *mirrors, const XLSP::Position &position, Relint::Filter &&filter
+) const {
+  if (mirrors == nullptr) return nullptr; // ignore if missing
   return mirrors->search(position.server(), std::move(filter));
 }
 
